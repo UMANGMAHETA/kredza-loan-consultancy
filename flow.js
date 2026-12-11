@@ -363,12 +363,22 @@
   }
 
   /* -------------------------------------------------------
-     PAGE 5: income.html (Income & Employment — Step 2)
+     PAGE 5: income.html (Income, CIBIL, EMI, Purpose & Location)
      ------------------------------------------------------- */
   if (page === "income") {
     const loanAmountSelect = document.getElementById("loanAmountSelect");
+    const cibilScoreSelect = document.getElementById("cibilScoreSelect");
     const monthlyIncomeInput = document.getElementById("monthlyIncomeInput");
+    const existingEmiInput = document.getElementById("existingEmiInput");
+    const loanPurposeSelect = document.getElementById("loanPurposeSelect");
     const companyInput = document.getElementById("companyInput");
+    const incomePincodeInput = document.getElementById("incomePincodeInput");
+    const incomeCityInput = document.getElementById("incomeCityInput");
+    const incomeStateInput = document.getElementById("incomeStateInput");
+    const incomePinStatus = document.getElementById("incomePinStatus");
+    const summaryLoanAmount = document.getElementById("summaryLoanAmount");
+    const summaryFullName = document.getElementById("summaryFullName");
+    const summaryMobileNo = document.getElementById("summaryMobileNo");
     const empChips = Array.from(document.querySelectorAll("[data-emp-chip]"));
     const transferChips = Array.from(document.querySelectorAll("[data-transfer-chip]"));
     const incomeNextBtn = document.getElementById("incomeNextBtn");
@@ -376,10 +386,57 @@
     const state = getFlowState();
     let selectedEmp = state.employmentType || "";
     let selectedTransfer = state.transferMode || "";
+    let lastLookupPin = "";
+
+    const formatSummaryAmt = (val) => {
+      const n = Number(val) || 100000;
+      return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
 
     if (state.requestedAmount) loanAmountSelect.value = state.requestedAmount;
+    if (state.cibilScore) cibilScoreSelect.value = state.cibilScore;
     if (state.monthlyIncome) monthlyIncomeInput.value = state.monthlyIncome;
+    if (state.existingEmi !== undefined) existingEmiInput.value = state.existingEmi;
+    if (state.loanPurpose) loanPurposeSelect.value = state.loanPurpose;
     if (state.companyName) companyInput.value = state.companyName;
+    if (state.pincode) incomePincodeInput.value = state.pincode;
+    if (state.city) incomeCityInput.value = state.city;
+    if (state.stateName) incomeStateInput.value = state.stateName;
+
+    if (summaryFullName) {
+      const full = `${state.firstName || ""} ${state.lastName || ""}`.trim();
+      summaryFullName.textContent = full || "Applicant";
+    }
+    if (summaryMobileNo) {
+      summaryMobileNo.textContent = state.mobile || "—";
+    }
+    const updateSummaryAmount = () => {
+      if (summaryLoanAmount) summaryLoanAmount.textContent = formatSummaryAmt(loanAmountSelect.value);
+    };
+    updateSummaryAmount();
+    loanAmountSelect.addEventListener("change", updateSummaryAmount);
+
+    const lookupIncomePincode = async (pin) => {
+      if (pin === lastLookupPin && incomeCityInput.value.trim()) return;
+      lastLookupPin = pin;
+      if (incomePinStatus) incomePinStatus.textContent = "Fetching real City & State for " + pin + "...";
+      try {
+        const resp = await fetch("https://api.postalpincode.in/pincode/" + pin);
+        const data = await resp.json();
+        const entry = Array.isArray(data) ? data[0] : null;
+        if (entry && entry.Status === "Success" && Array.isArray(entry.PostOffice) && entry.PostOffice.length > 0) {
+          const po = entry.PostOffice[0];
+          incomeCityInput.value = po.District || po.Region || "";
+          incomeStateInput.value = po.State || "";
+          if (incomePinStatus) incomePinStatus.textContent = `✓ Verified ${incomeCityInput.value}, ${incomeStateInput.value}`;
+          validateIncome();
+          return;
+        }
+      } catch {
+        // Fallback offline/blocked
+      }
+      if (incomePinStatus) incomePinStatus.textContent = "Enter your City & State manually if auto-lookup is unavailable.";
+    };
 
     const syncChips = () => {
       empChips.forEach((c) => c.classList.toggle("is-selected", c.dataset.empChip === selectedEmp));
@@ -388,12 +445,25 @@
 
     const validateIncome = () => {
       monthlyIncomeInput.value = monthlyIncomeInput.value.replace(/\D/g, "").slice(0, 7);
+      existingEmiInput.value = existingEmiInput.value.replace(/\D/g, "").slice(0, 7);
+      const cleanPin = incomePincodeInput.value.replace(/\D/g, "").slice(0, 6);
+      incomePincodeInput.value = cleanPin;
+
+      if (cleanPin.length === 6 && cleanPin !== lastLookupPin) {
+        lookupIncomePincode(cleanPin);
+      }
+
       const inc = Number(monthlyIncomeInput.value) || 0;
       const ready =
+        cibilScoreSelect.value !== "" &&
         inc >= 10000 &&
+        loanPurposeSelect.value !== "" &&
         selectedEmp !== "" &&
         selectedTransfer !== "" &&
-        companyInput.value.trim().length >= 2;
+        companyInput.value.trim().length >= 2 &&
+        /^[1-9][0-9]{5}$/.test(cleanPin) &&
+        incomeCityInput.value.trim().length >= 2 &&
+        incomeStateInput.value.trim().length >= 2;
       incomeNextBtn.disabled = !ready;
     };
 
@@ -413,7 +483,10 @@
       });
     });
 
-    [monthlyIncomeInput, companyInput].forEach((el) => el.addEventListener("input", validateIncome));
+    [monthlyIncomeInput, existingEmiInput, companyInput, incomePincodeInput, incomeCityInput, incomeStateInput].forEach((el) =>
+      el.addEventListener("input", validateIncome)
+    );
+    [cibilScoreSelect, loanPurposeSelect].forEach((el) => el.addEventListener("change", validateIncome));
     syncChips();
     validateIncome();
 
@@ -422,10 +495,16 @@
       if (incomeNextBtn.disabled) return;
       setFlowState({
         requestedAmount: loanAmountSelect.value,
+        cibilScore: cibilScoreSelect.value,
         monthlyIncome: monthlyIncomeInput.value,
+        existingEmi: existingEmiInput.value || "0",
+        loanPurpose: loanPurposeSelect.value,
         employmentType: selectedEmp,
         transferMode: selectedTransfer,
         companyName: companyInput.value.trim(),
+        pincode: incomePincodeInput.value,
+        city: incomeCityInput.value.trim(),
+        stateName: incomeStateInput.value.trim(),
         lastStep: "income",
       });
       window.location.href = "offers.html";
@@ -447,49 +526,60 @@
     if (helloNameEl) helloNameEl.textContent = `Hello ${firstName}!`;
 
     const income = Number(state.monthlyIncome) || 45000;
+    const existingEmi = Number(state.existingEmi) || 0;
+    const cibilScore = state.cibilScore || "750+";
+    const loanPurpose = state.loanPurpose || "Personal Needs";
     const empType = state.employmentType || "Salaried";
     const transferMode = state.transferMode || "Bank Transfer";
-    const cityLabel = state.city ? (state.area ? `${state.area}, ${state.city}` : state.city) : "India";
+    const cityLabel = state.city ? (state.stateName ? `${state.city}, ${state.stateName}` : state.city) : "India";
     const isSalaried = empType === "Salaried";
     const isBankTransfer = transferMode === "Bank Transfer";
     const isBankOrCheque = transferMode === "Bank Transfer" || transferMode === "Cheque";
+
+    // Factor FOIR capacity & CIBIL tier into partner matching & limits
+    const maxAffordableEmi = income * 0.55;
+    const foirRatio = maxAffordableEmi > 0 ? Math.max(0.25, Math.min(1, (maxAffordableEmi - existingEmi) / maxAffordableEmi)) : 0.25;
+    const primeCibil = cibilScore === "750+" || cibilScore === "700-749";
+    const fairOrBetterCibil = primeCibil || cibilScore === "650-699";
+    const cibilMultiplier = cibilScore === "750+" ? 1 : cibilScore === "700-749" ? 0.92 : cibilScore === "650-699" ? 0.78 : 0.55;
 
     if (profileMatchStrip) {
       const chips = [
         `${firstName} ${state.lastName || ""}`.trim(),
         cityLabel,
         `${formatINR(income)}/mo`,
-        empType,
-        transferMode,
+        existingEmi > 0 ? `EMI ${formatINR(existingEmi)}/mo` : "Zero Existing EMI",
+        `CIBIL: ${cibilScore === "none" ? "New to Credit" : cibilScore}`,
+        loanPurpose,
       ];
       profileMatchStrip.innerHTML = chips.map((c) => `<span class="profile-chip">${c}</span>`).join("");
       profileMatchStrip.hidden = false;
     }
 
-    // Real Indian Bank & NBFC Underwriting Criteria Matrix
+    // Real Indian Bank & NBFC Underwriting Criteria Matrix (Income + FOIR + CIBIL)
     const partnerCatalog = [
       {
         id: "hdfc",
         name: "HDFC Bank",
         kind: "Private Bank",
         logo: "assets/banks/hdfc.svg",
-        eligible: isSalaried && isBankTransfer && income >= 25000,
-        calcAmount: () => Math.min(1000000, Math.max(100000, roundTo(income * 14, 50000))),
-        rate: income >= 50000 ? "10.85%" : "11.50%",
+        eligible: isSalaried && isBankTransfer && income >= 25000 && primeCibil && foirRatio >= 0.35,
+        calcAmount: () => Math.min(1000000, Math.max(100000, roundTo(income * 14 * foirRatio * cibilMultiplier, 50000))),
+        rate: cibilScore === "750+" && income >= 50000 ? "10.85%" : "11.50%",
         tenure: "12–60 months",
-        apr: income >= 50000 ? "11.4 %" : "12.1 %",
-        note: "Matches HDFC Salaried Bank-Transfer Criteria",
+        apr: cibilScore === "750+" && income >= 50000 ? "11.4 %" : "12.1 %",
+        note: "Matches HDFC Salaried Bank-Transfer & Prime CIBIL Criteria",
       },
       {
         id: "icici",
         name: "ICICI Bank",
         kind: "Private Bank",
         logo: "assets/banks/icici.svg",
-        eligible: isSalaried && isBankTransfer && income >= 30000,
-        calcAmount: () => Math.min(1000000, Math.max(100000, roundTo(income * 13, 50000))),
-        rate: income >= 60000 ? "10.99%" : "11.95%",
+        eligible: isSalaried && isBankTransfer && income >= 30000 && primeCibil && foirRatio >= 0.35,
+        calcAmount: () => Math.min(1000000, Math.max(100000, roundTo(income * 13 * foirRatio * cibilMultiplier, 50000))),
+        rate: cibilScore === "750+" && income >= 60000 ? "10.99%" : "11.95%",
         tenure: "12–60 months",
-        apr: income >= 60000 ? "11.6 %" : "12.6 %",
+        apr: cibilScore === "750+" && income >= 60000 ? "11.6 %" : "12.6 %",
         note: "Matches ICICI Prime Salaried Criteria",
       },
       {
@@ -497,11 +587,11 @@
         name: "Axis Bank",
         kind: "Private Bank",
         logo: "assets/banks/axis.svg",
-        eligible: isSalaried && isBankTransfer && income >= 22000,
-        calcAmount: () => Math.min(800000, Math.max(75000, roundTo(income * 12, 25000))),
-        rate: income >= 45000 ? "11.25%" : "12.50%",
+        eligible: isSalaried && isBankTransfer && income >= 22000 && fairOrBetterCibil && foirRatio >= 0.3,
+        calcAmount: () => Math.min(800000, Math.max(75000, roundTo(income * 12 * foirRatio * cibilMultiplier, 25000))),
+        rate: primeCibil && income >= 45000 ? "11.25%" : "12.50%",
         tenure: "12–60 months",
-        apr: income >= 45000 ? "12.0 %" : "13.2 %",
+        apr: primeCibil && income >= 45000 ? "12.0 %" : "13.2 %",
         note: "Matches Axis Express Salaried Criteria",
       },
       {
@@ -509,8 +599,8 @@
         name: "Tata Capital",
         kind: "NBFC",
         logo: "assets/banks/tata.svg",
-        eligible: isBankOrCheque && income >= 20000,
-        calcAmount: () => Math.min(750000, Math.max(50000, roundTo(income * (isSalaried ? 10 : 8), 25000))),
+        eligible: isBankOrCheque && income >= 20000 && (fairOrBetterCibil || cibilScore === "none"),
+        calcAmount: () => Math.min(750000, Math.max(50000, roundTo(income * (isSalaried ? 10 : 8) * foirRatio * cibilMultiplier, 25000))),
         rate: isSalaried ? "12.99%" : "14.99%",
         tenure: "12–48 months",
         apr: isSalaried ? "13.8 %" : "15.7 %",
@@ -521,8 +611,8 @@
         name: "Bajaj Finserv",
         kind: "NBFC",
         logo: "assets/banks/bajaj.svg",
-        eligible: isBankOrCheque && income >= 25000,
-        calcAmount: () => Math.min(1000000, Math.max(75000, roundTo(income * (isSalaried ? 11 : 9), 25000))),
+        eligible: isBankOrCheque && income >= 25000 && fairOrBetterCibil,
+        calcAmount: () => Math.min(1000000, Math.max(75000, roundTo(income * (isSalaried ? 11 : 9) * foirRatio * cibilMultiplier, 25000))),
         rate: isSalaried ? "13.50%" : "15.50%",
         tenure: "12–48 months",
         apr: isSalaried ? "14.2 %" : "16.3 %",
@@ -534,7 +624,7 @@
         kind: "Digital NBFC",
         logo: "assets/banks/kreditbee.svg",
         eligible: income >= 15000,
-        calcAmount: () => Math.min(400000, Math.max(25000, roundTo(income * (transferMode === "Cash" ? 2.5 : 5), 25000))),
+        calcAmount: () => Math.min(400000, Math.max(25000, roundTo(income * (transferMode === "Cash" ? 2.5 : 5) * foirRatio, 25000))),
         rate: isBankTransfer ? "16.95%" : "19.50%",
         tenure: "6–36 months",
         apr: isBankTransfer ? "18.2 %" : "20.8 %",
@@ -546,7 +636,7 @@
         kind: "NBFC",
         logo: "assets/banks/branch.svg",
         eligible: income >= 10000,
-        calcAmount: () => Math.min(150000, Math.max(25000, roundTo(income * 2.5, 25000))),
+        calcAmount: () => Math.min(150000, Math.max(25000, roundTo(income * 2.5 * foirRatio, 25000))),
         rate: "18.00%",
         tenure: "6–12 months",
         apr: "20.5 %",

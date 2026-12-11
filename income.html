@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
-  <title>Profile — Income &amp; Loan Requirement | Kredza</title>
+  <title>Eligibility Details — Income, CIBIL &amp; Location | Kredza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <link rel="stylesheet" href="flow.css" />
 </head>
 <body class="flow-white-page" data-flow-page="income">
-  <main class="flow-shell flow-shell-wide">
+  <main class="flow-shell flow-shell-income">
     <div class="flow-topbar">
       <a href="profile.html" class="flow-back-link" aria-label="Back to PAN details">&lsaquo;</a>
-      <span class="flow-topbar-title">Profile</span>
+      <span class="flow-topbar-title">Eligibility Profile</span>
     </div>
 
     <div class="flow-progress-row" aria-label="Step 2 of 2">
@@ -25,78 +25,192 @@
     <div class="profile-hero-row">
       <div>
         <h1>Just a little <strong>more...</strong></h1>
-        <p>We'll use this to check<br />your eligibility</p>
+        <p>We'll use your income, CIBIL, existing EMI &amp; city to match Bank &amp; NBFC offers</p>
       </div>
     </div>
 
-    <form id="incomeForm" class="gradient-form-panel" novalidate>
-      <div class="form-field-block">
-        <label for="loanAmountSelect" class="form-field-lbl">How much loan would you like?</label>
-        <div class="amount-pill-select">
-          <span aria-hidden="true">▸</span>
-          <select id="loanAmountSelect">
-            <option value="50000" selected>₹50,000</option>
-            <option value="100000">₹1,00,000</option>
-            <option value="200000">₹2,00,000</option>
-            <option value="300000">₹3,00,000</option>
-            <option value="500000">₹5,00,000</option>
-            <option value="750000">₹7,50,000</option>
-            <option value="1000000">₹10,00,000</option>
-          </select>
+    <div class="income-layout-grid">
+      <!-- Left: Full Eligibility Input Form -->
+      <form id="incomeForm" class="gradient-form-panel income-form-card" novalidate>
+        <div class="form-field-block">
+          <label for="loanAmountSelect" class="form-field-lbl">How much loan would you like?</label>
+          <div class="panel-white-input-wrap">
+            <span class="pill-prefix" style="color:#161622;">₹</span>
+            <select id="loanAmountSelect" class="panel-select-input">
+              <option value="50000">50,000</option>
+              <option value="100000" selected>1,00,000</option>
+              <option value="200000">2,00,000</option>
+              <option value="300000">3,00,000</option>
+              <option value="500000">5,00,000</option>
+              <option value="750000">7,50,000</option>
+              <option value="1000000">10,00,000</option>
+            </select>
+          </div>
+          <p class="field-footnote">*Actual approval limit depends on matched Bank/NBFC policy</p>
         </div>
-        <p class="field-footnote">*Actual approval may differ</p>
-      </div>
 
-      <div class="form-field-block">
-        <label for="monthlyIncomeInput" class="form-field-lbl">Monthly income</label>
-        <div class="panel-white-input-wrap">
-          <span class="pill-prefix" style="color:#161622;">₹</span>
-          <input
-            id="monthlyIncomeInput"
-            class="panel-white-input"
-            type="tel"
-            inputmode="numeric"
-            placeholder="45000"
-            required
-          />
+        <div class="form-field-block">
+          <label for="cibilScoreSelect" class="form-field-lbl">CIBIL Score</label>
+          <div class="panel-white-input-wrap">
+            <select id="cibilScoreSelect" class="panel-select-input" required>
+              <option value="">Select Score</option>
+              <option value="750+">750 – 900 (Excellent)</option>
+              <option value="700-749">700 – 749 (Good)</option>
+              <option value="650-699">650 – 699 (Fair)</option>
+              <option value="below_650">Below 650 (Needs Advisory)</option>
+              <option value="none">No CIBIL / New to Credit</option>
+            </select>
+          </div>
         </div>
-      </div>
 
-      <div class="form-field-block">
-        <span class="form-field-lbl">Employment Type</span>
-        <div class="chip-row" role="group" aria-label="Employment Type">
-          <button type="button" class="choice-chip" data-emp-chip="Salaried">Salaried</button>
-          <button type="button" class="choice-chip" data-emp-chip="Self Employed">Self Employed</button>
+        <div class="name-two-col">
+          <div class="form-field-block">
+            <label for="monthlyIncomeInput" class="form-field-lbl">Monthly Income</label>
+            <div class="panel-white-input-wrap">
+              <span class="pill-prefix" style="color:#161622;">₹</span>
+              <input
+                id="monthlyIncomeInput"
+                class="panel-white-input"
+                type="tel"
+                inputmode="numeric"
+                placeholder="45000"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-field-block">
+            <label for="existingEmiInput" class="form-field-lbl">Monthly EMI You are Already Paying</label>
+            <div class="panel-white-input-wrap">
+              <span class="pill-prefix" style="color:#161622;">₹</span>
+              <input
+                id="existingEmiInput"
+                class="panel-white-input"
+                type="tel"
+                inputmode="numeric"
+                placeholder="0 (if none)"
+              />
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="form-field-block">
-        <span class="form-field-lbl">Mode of transfer</span>
-        <div class="chip-row" role="group" aria-label="Mode of transfer">
-          <button type="button" class="choice-chip" data-transfer-chip="Bank Transfer">Bank Transfer</button>
-          <button type="button" class="choice-chip" data-transfer-chip="Cash">Cash</button>
-          <button type="button" class="choice-chip" data-transfer-chip="Cheque">Cheque</button>
-          <button type="button" class="choice-chip" data-transfer-chip="UPI">UPI</button>
+        <div class="form-field-block">
+          <label for="loanPurposeSelect" class="form-field-lbl">Loan Purpose</label>
+          <div class="panel-white-input-wrap">
+            <select id="loanPurposeSelect" class="panel-select-input" required>
+              <option value="">Select Loan Purpose</option>
+              <option value="Personal / Emergency">Personal / Emergency Needs</option>
+              <option value="Medical Expenses">Medical Expenses</option>
+              <option value="Marriage / Wedding">Marriage / Wedding</option>
+              <option value="Home Renovation">Home Renovation</option>
+              <option value="Debt Consolidation">Debt Consolidation</option>
+              <option value="Education">Education / Upskilling</option>
+              <option value="Travel">Travel / Vacation</option>
+              <option value="Business Needs">Business Expansion</option>
+            </select>
+          </div>
         </div>
-      </div>
 
-      <div class="form-field-block">
-        <label for="companyInput" class="form-field-lbl">Company name</label>
-        <div class="panel-white-input-wrap">
-          <input
-            id="companyInput"
-            class="panel-white-input"
-            type="text"
-            placeholder="Enter your employer or business name"
-            required
-          />
+        <div class="form-field-block">
+          <span class="form-field-lbl">Employment Type</span>
+          <div class="chip-row" role="group" aria-label="Employment Type">
+            <button type="button" class="choice-chip" data-emp-chip="Salaried">Salaried</button>
+            <button type="button" class="choice-chip" data-emp-chip="Self Employed">Self Employed</button>
+          </div>
         </div>
-      </div>
 
-      <div class="panel-next-wrap">
-        <button type="submit" id="incomeNextBtn" class="panel-next-btn" disabled>Next</button>
-      </div>
-    </form>
+        <div class="form-field-block">
+          <span class="form-field-lbl">Mode of transfer</span>
+          <div class="chip-row" role="group" aria-label="Mode of transfer">
+            <button type="button" class="choice-chip" data-transfer-chip="Bank Transfer">Bank Transfer</button>
+            <button type="button" class="choice-chip" data-transfer-chip="Cash">Cash</button>
+            <button type="button" class="choice-chip" data-transfer-chip="Cheque">Cheque</button>
+            <button type="button" class="choice-chip" data-transfer-chip="UPI">UPI</button>
+          </div>
+        </div>
+
+        <div class="form-field-block">
+          <label for="companyInput" class="form-field-lbl">Company name</label>
+          <div class="panel-white-input-wrap">
+            <input
+              id="companyInput"
+              class="panel-white-input"
+              type="text"
+              placeholder="Enter your employer or business name"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-field-block">
+          <label for="incomePincodeInput" class="form-field-lbl">Your Pincode</label>
+          <div class="panel-white-input-wrap">
+            <input
+              id="incomePincodeInput"
+              class="panel-white-input"
+              type="tel"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="Enter 6-digit pincode (e.g. 380015)"
+              required
+            />
+          </div>
+          <p class="field-footnote" id="incomePinStatus" style="margin-left:4px;"></p>
+        </div>
+
+        <div class="name-two-col">
+          <div class="form-field-block">
+            <label for="incomeCityInput" class="form-field-lbl">City</label>
+            <div class="panel-white-input-wrap">
+              <input
+                id="incomeCityInput"
+                class="panel-white-input"
+                type="text"
+                placeholder="City"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-field-block">
+            <label for="incomeStateInput" class="form-field-lbl">State</label>
+            <div class="panel-white-input-wrap">
+              <input
+                id="incomeStateInput"
+                class="panel-white-input"
+                type="text"
+                placeholder="State"
+                required
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-next-wrap">
+          <button type="submit" id="incomeNextBtn" class="panel-next-btn" disabled>Check Eligibility &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Right: Applicant Application Summary Card -->
+      <aside class="income-summary-card" aria-label="Application Summary">
+        <div class="summary-kv-item">
+          <span class="summary-kv-badge">Loan</span>
+          <strong class="summary-kv-value">Personal Loan</strong>
+        </div>
+        <div class="summary-kv-item">
+          <span class="summary-kv-badge">Loan Amount</span>
+          <strong class="summary-kv-value" id="summaryLoanAmount">₹1,00,000.00</strong>
+        </div>
+        <div class="summary-kv-item">
+          <span class="summary-kv-badge">Name</span>
+          <strong class="summary-kv-value" id="summaryFullName">Applicant</strong>
+        </div>
+        <div class="summary-kv-item">
+          <span class="summary-kv-badge">Mobile no.</span>
+          <strong class="summary-kv-value" id="summaryMobileNo">—</strong>
+        </div>
+      </aside>
+    </div>
   </main>
 
   <script src="flow.js" defer></script>
