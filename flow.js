@@ -363,15 +363,13 @@
   }
 
   /* -------------------------------------------------------
-     PAGE 5: income.html (Income, CIBIL, EMI, Purpose & Location)
+     PAGE 5: income.html (CIBIL, Income, EMI, Purpose & Pre-filled Location)
      ------------------------------------------------------- */
   if (page === "income") {
-    const loanAmountSelect = document.getElementById("loanAmountSelect");
     const cibilScoreSelect = document.getElementById("cibilScoreSelect");
     const monthlyIncomeInput = document.getElementById("monthlyIncomeInput");
     const existingEmiInput = document.getElementById("existingEmiInput");
     const loanPurposeSelect = document.getElementById("loanPurposeSelect");
-    const companyInput = document.getElementById("companyInput");
     const incomePincodeInput = document.getElementById("incomePincodeInput");
     const incomeCityInput = document.getElementById("incomeCityInput");
     const incomeStateInput = document.getElementById("incomeStateInput");
@@ -379,30 +377,33 @@
     const summaryLoanAmount = document.getElementById("summaryLoanAmount");
     const summaryFullName = document.getElementById("summaryFullName");
     const summaryMobileNo = document.getElementById("summaryMobileNo");
-    const empChips = Array.from(document.querySelectorAll("[data-emp-chip]"));
-    const transferChips = Array.from(document.querySelectorAll("[data-transfer-chip]"));
+    const summaryPanItem = document.getElementById("summaryPanItem");
+    const summaryPanVal = document.getElementById("summaryPanVal");
     const incomeNextBtn = document.getElementById("incomeNextBtn");
 
     const state = getFlowState();
-    let selectedEmp = state.employmentType || "";
-    let selectedTransfer = state.transferMode || "";
-    let lastLookupPin = "";
+    const defaultLoanAmount = Number(state.requestedAmount) || 500000;
+    let lastLookupPin = state.pincode || "";
 
     const formatSummaryAmt = (val) => {
-      const n = Number(val) || 100000;
+      const n = Number(val) || 500000;
       return "₹" + n.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     };
 
-    if (state.requestedAmount) loanAmountSelect.value = state.requestedAmount;
     if (state.cibilScore) cibilScoreSelect.value = state.cibilScore;
     if (state.monthlyIncome) monthlyIncomeInput.value = state.monthlyIncome;
     if (state.existingEmi !== undefined) existingEmiInput.value = state.existingEmi;
     if (state.loanPurpose) loanPurposeSelect.value = state.loanPurpose;
-    if (state.companyName) companyInput.value = state.companyName;
     if (state.pincode) incomePincodeInput.value = state.pincode;
     if (state.city) incomeCityInput.value = state.city;
     if (state.stateName) incomeStateInput.value = state.stateName;
+    if (state.pincode && state.city && incomePinStatus) {
+      incomePinStatus.textContent = `✓ Pre-filled from Step 3 (${state.city}${state.stateName ? ", " + state.stateName : ""})`;
+    }
 
+    if (summaryLoanAmount) {
+      summaryLoanAmount.textContent = formatSummaryAmt(defaultLoanAmount);
+    }
     if (summaryFullName) {
       const full = `${state.firstName || ""} ${state.lastName || ""}`.trim();
       summaryFullName.textContent = full || "Applicant";
@@ -410,16 +411,15 @@
     if (summaryMobileNo) {
       summaryMobileNo.textContent = state.mobile || "—";
     }
-    const updateSummaryAmount = () => {
-      if (summaryLoanAmount) summaryLoanAmount.textContent = formatSummaryAmt(loanAmountSelect.value);
-    };
-    updateSummaryAmount();
-    loanAmountSelect.addEventListener("change", updateSummaryAmount);
+    if (summaryPanItem && summaryPanVal && state.pan) {
+      summaryPanVal.textContent = state.pan;
+      summaryPanItem.hidden = false;
+    }
 
     const lookupIncomePincode = async (pin) => {
       if (pin === lastLookupPin && incomeCityInput.value.trim()) return;
       lastLookupPin = pin;
-      if (incomePinStatus) incomePinStatus.textContent = "Fetching real City & State for " + pin + "...";
+      if (incomePinStatus) incomePinStatus.textContent = "Fetching City & State for " + pin + "...";
       try {
         const resp = await fetch("https://api.postalpincode.in/pincode/" + pin);
         const data = await resp.json();
@@ -438,11 +438,6 @@
       if (incomePinStatus) incomePinStatus.textContent = "Enter your City & State manually if auto-lookup is unavailable.";
     };
 
-    const syncChips = () => {
-      empChips.forEach((c) => c.classList.toggle("is-selected", c.dataset.empChip === selectedEmp));
-      transferChips.forEach((c) => c.classList.toggle("is-selected", c.dataset.transferChip === selectedTransfer));
-    };
-
     const validateIncome = () => {
       monthlyIncomeInput.value = monthlyIncomeInput.value.replace(/\D/g, "").slice(0, 7);
       existingEmiInput.value = existingEmiInput.value.replace(/\D/g, "").slice(0, 7);
@@ -458,50 +453,29 @@
         cibilScoreSelect.value !== "" &&
         inc >= 10000 &&
         loanPurposeSelect.value !== "" &&
-        selectedEmp !== "" &&
-        selectedTransfer !== "" &&
-        companyInput.value.trim().length >= 2 &&
         /^[1-9][0-9]{5}$/.test(cleanPin) &&
         incomeCityInput.value.trim().length >= 2 &&
         incomeStateInput.value.trim().length >= 2;
       incomeNextBtn.disabled = !ready;
     };
 
-    empChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        selectedEmp = chip.dataset.empChip;
-        syncChips();
-        validateIncome();
-      });
-    });
-
-    transferChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        selectedTransfer = chip.dataset.transferChip;
-        syncChips();
-        validateIncome();
-      });
-    });
-
-    [monthlyIncomeInput, existingEmiInput, companyInput, incomePincodeInput, incomeCityInput, incomeStateInput].forEach((el) =>
+    [monthlyIncomeInput, existingEmiInput, incomePincodeInput, incomeCityInput, incomeStateInput].forEach((el) =>
       el.addEventListener("input", validateIncome)
     );
     [cibilScoreSelect, loanPurposeSelect].forEach((el) => el.addEventListener("change", validateIncome));
-    syncChips();
     validateIncome();
 
     document.getElementById("incomeForm").addEventListener("submit", (e) => {
       e.preventDefault();
       if (incomeNextBtn.disabled) return;
       setFlowState({
-        requestedAmount: loanAmountSelect.value,
+        requestedAmount: String(defaultLoanAmount),
         cibilScore: cibilScoreSelect.value,
         monthlyIncome: monthlyIncomeInput.value,
         existingEmi: existingEmiInput.value || "0",
         loanPurpose: loanPurposeSelect.value,
-        employmentType: selectedEmp,
-        transferMode: selectedTransfer,
-        companyName: companyInput.value.trim(),
+        employmentType: state.employmentType || "Salaried",
+        transferMode: state.transferMode || "Bank Transfer",
         pincode: incomePincodeInput.value,
         city: incomeCityInput.value.trim(),
         stateName: incomeStateInput.value.trim(),
@@ -744,30 +718,44 @@
   }
 
   /* -------------------------------------------------------
-     PAGE 7: pricing.html (₹999 Get Loan Expert Consultancy Plan)
+     PAGE 7: pricing.html (Kredza Prime Membership ₹999)
      ------------------------------------------------------- */
   if (page === "pricing") {
     const state = getFlowState();
     const lenderNameEl = document.getElementById("selectedLenderName");
-    const lenderLogoEl = document.getElementById("selectedLenderLogo");
     const lenderAmtEl = document.getElementById("selectedLenderAmt");
+    const checkoutAmountEl = document.getElementById("checkoutAmountDisplay");
     const checkoutApplicantEl = document.getElementById("checkoutApplicant");
-    const checkoutLenderEl = document.getElementById("checkoutLenderName");
+    const checkoutMobileEl = document.getElementById("checkoutMobile");
+    const cardHolderNameEl = document.getElementById("cardHolderName");
+    const cardLastFourEl = document.getElementById("cardLastFour");
+    const cardValidFromEl = document.getElementById("cardValidFrom");
+    const cardValidToEl = document.getElementById("cardValidTo");
     const payBtns = Array.from(document.querySelectorAll("[data-pay-method]"));
     const payExpertBtn = document.getElementById("payExpertBtn");
     const pricingCard = document.getElementById("pricingCard");
     const expertConfirmedBox = document.getElementById("expertConfirmedBox");
 
     const lender = state.selectedLender || "HDFC Bank";
-    const amount = Number(state.approvedAmount) || 500000;
-    const logo = state.selectedLenderLogo || "assets/banks/hdfc.svg";
-    const applicantName = state.firstName ? `${state.firstName} ${state.lastName || ""}`.trim() : (state.mobile ? `+91 ${state.mobile}` : "Guest Applicant");
+    const approvedAmt = Number(state.approvedAmount) || Number(state.requestedAmount) || 500000;
+    const requestedAmt = Number(state.requestedAmount) || approvedAmt;
+    const applicantName = state.firstName ? `${state.firstName} ${state.lastName || ""}`.trim() : "Valued Applicant";
+    const formatDec = (n) => "₹" + Number(n).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    const fmtDate = (d) =>
+      String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear();
+    const today = new Date();
+    const sixMonthsLater = new Date(today.getFullYear(), today.getMonth() + 6, today.getDate());
 
     if (lenderNameEl) lenderNameEl.textContent = lender;
-    if (lenderLogoEl) lenderLogoEl.src = logo;
-    if (lenderAmtEl) lenderAmtEl.textContent = formatINR(amount);
+    if (lenderAmtEl) lenderAmtEl.textContent = formatDec(approvedAmt);
+    if (checkoutAmountEl) checkoutAmountEl.textContent = formatDec(requestedAmt);
     if (checkoutApplicantEl) checkoutApplicantEl.textContent = applicantName;
-    if (checkoutLenderEl) checkoutLenderEl.textContent = lender;
+    if (checkoutMobileEl) checkoutMobileEl.textContent = state.mobile || "—";
+    if (cardHolderNameEl) cardHolderNameEl.textContent = applicantName.toUpperCase();
+    if (cardLastFourEl && state.mobile && state.mobile.length >= 4) cardLastFourEl.textContent = state.mobile.slice(-4);
+    if (cardValidFromEl) cardValidFromEl.textContent = fmtDate(today);
+    if (cardValidToEl) cardValidToEl.textContent = fmtDate(sixMonthsLater);
 
     let selectedPayMethod = "UPI (GPay / PhonePe / Paytm)";
     payBtns.forEach((btn) => {
@@ -789,9 +777,9 @@
         expertConfirmedBox.hidden = false;
         expertConfirmedBox.innerHTML = `
           <div class="success-check-circle">✓</div>
-          <h2 style="margin:0 0 8px; font-size:22px; color:#0F1B33;">Dedicated Loan Expert Assigned!</h2>
+          <h2 style="margin:0 0 8px; font-size:22px; color:#0F1B33;">Kredza Prime Membership Activated!</h2>
           <p style="margin:0 0 14px; font-size:14.5px; color:#5B5870; line-height:1.55;">
-            Thank you <strong>${saved.firstName || "Applicant"}</strong>! Your <strong>₹999 Get Loan Expert</strong> consultancy plan (${selectedPayMethod}) for <strong>${lender}</strong> (${formatINR(amount)}) is confirmed.
+            Thank you <strong>${saved.firstName || "Applicant"}</strong>! Your <strong>₹999 Get Loan Expert</strong> consultancy membership (${selectedPayMethod}) for <strong>${lender}</strong> (${formatINR(approvedAmt)}) is active.
           </p>
           <div style="background:#F5F4FF; border:1px solid #DFDCFA; border-radius:14px; padding:12px 16px; margin-bottom:18px; font-size:13.5px; color:#162340;">
             Reference ID: <strong>#${saved.applicationId}</strong> • Callback within 15 mins on <strong>+91 ${saved.mobile || ""}</strong>
