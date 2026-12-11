@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Loan EMI Calculator &amp; Downloadable Repayment Schedule PDF | Kredza</title>
+  <meta name="description" content="Calculate your exact monthly EMI for Personal Loan, Home Loan, Business Loan, Education Loan &amp; Vehicle Loan on Kredza. View step-by-step EMI calculation logic, full month-wise amortization schedule, and download your personalised PDF report." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <header id="main-nav" class="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo-link" aria-label="Kredza Home">
+        <img src="assets/kredza-logo-light.png" alt="Kredza" class="brand-logo-img" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link slide-border-bottom">Personal Loan</a>
+        <a href="ifsc.html" class="nav-link slide-border-bottom">Find IFSC</a>
+        <a href="pricing.html" class="nav-link slide-border-bottom">Loan Expert</a>
+        <a href="emi-calculator.html" class="nav-link slide-border-bottom" style="color:var(--primary); font-weight:700;">EMI Calculator</a>
+      </nav>
+
+      <div class="nav-utilities">
+        <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="header-cta-btn" style="display:inline-flex; align-items:center; justify-content:center;">Visit kredza.in &rarr;</a>
+      </div>
+
+      <div class="mobile-nav-actions">
+        <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="loan-in-60-button" aria-label="Apply at kredza.in">
+          <span class="loan-in-60-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <a href="index.html" class="mobile-nav-link">Home — Personal Loan</a>
+        <a href="ifsc.html" class="mobile-nav-link">Find IFSC Code</a>
+        <a href="emi-calculator.html" class="mobile-nav-link">EMI Calculator &amp; PDF</a>
+        <a href="pricing.html" class="mobile-nav-link">Get Loan Expert</a>
+        <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="header-cta-btn mobile-drawer-cta" style="display:inline-flex; align-items:center; justify-content:center;">Explore Offers at kredza.in &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tool-page-main">
+    <div class="container">
+      <div class="tool-hero">
+        <span class="tool-eyebrow">LOAN PLANNING &amp; AMORTIZATION CALCULATOR</span>
+        <h1>Calculate Your <span>Monthly EMI</span> &amp; Download PDF Report</h1>
+        <p>Enter your basic contact &amp; loan parameters below to view instant EMI, interest outgo, the step-by-step mathematical formula breakdown, and a multi-page printable Kredza repayment schedule PDF.</p>
+      </div>
+
+      <div class="emi-layout-grid">
+        <!-- Left Card: Customer Basic Details + Loan Parameters -->
+        <section class="tool-card">
+          <h2 class="emi-section-sub">1. Customer &amp; Loan Details (Included in PDF Report)</h2>
+          <div class="tool-form-grid tool-form-grid-2" style="margin-bottom:22px;">
+            <div class="tool-field">
+              <label for="custNameInput">Customer Full Name</label>
+              <input id="custNameInput" type="text" class="tool-input" placeholder="e.g. Umang Maheta" />
+            </div>
+
+            <div class="tool-field">
+              <label for="custMobileInput">Mobile Number</label>
+              <input id="custMobileInput" type="tel" class="tool-input" maxlength="10" placeholder="e.g. 9427247607" />
+            </div>
+
+            <div class="tool-field">
+              <label for="custEmailInput">Email Address</label>
+              <input id="custEmailInput" type="email" class="tool-input" placeholder="e.g. name@gmail.com" />
+            </div>
+
+            <div class="tool-field">
+              <label for="custCityInput">City</label>
+              <input id="custCityInput" type="text" class="tool-input" placeholder="e.g. Surat" />
+            </div>
+
+            <div class="tool-field">
+              <label for="loanProductSelect">Loan Product</label>
+              <select id="loanProductSelect" class="tool-select">
+                <option value="Personal Loan">Personal Loan</option>
+                <option value="Home Loan" selected>Home Loan</option>
+                <option value="Business Loan">Business Loan</option>
+                <option value="Vehicle Loan">Vehicle Loan</option>
+                <option value="Education Loan">Education Loan</option>
+                <option value="Loan Against Property">Loan Against Property</option>
+              </select>
+            </div>
+
+            <div class="tool-field">
+              <label for="firstEmiMonthInput">First EMI Month</label>
+              <input id="firstEmiMonthInput" type="month" class="tool-input" value="2027-01" />
+            </div>
+          </div>
+
+          <h2 class="emi-section-sub">2. Loan Amount, Interest Rate &amp; Tenure</h2>
+
+          <!-- Principal -->
+          <div class="emi-slider-block">
+            <div class="emi-slider-head">
+              <label for="emiPrincipalRange">Loan Principal</label>
+              <div class="emi-num-box">
+                <span>₹</span>
+                <input id="emiPrincipalInput" type="number" class="emi-num-input" min="25000" max="50000000" step="10000" value="2500000" />
+              </div>
+            </div>
+            <input id="emiPrincipalRange" type="range" class="kredza-range" min="50000" max="10000000" step="25000" value="2500000" />
+            <div class="emi-presets-row" aria-label="Quick principal amounts">
+              <button type="button" class="emi-preset-chip" data-set-principal="200000">₹2L</button>
+              <button type="button" class="emi-preset-chip" data-set-principal="500000">₹5L</button>
+              <button type="button" class="emi-preset-chip" data-set-principal="1000000">₹10L</button>
+              <button type="button" class="emi-preset-chip is-active" data-set-principal="2500000">₹25L</button>
+              <button type="button" class="emi-preset-chip" data-set-principal="5000000">₹50L</button>
+            </div>
+          </div>
+
+          <!-- Interest Rate -->
+          <div class="emi-slider-block">
+            <div class="emi-slider-head">
+              <label for="emiRateRange">Annual Interest Rate (% p.a.)</label>
+              <div class="emi-num-box">
+                <input id="emiRateInput" type="number" class="emi-num-input" min="5" max="32" step="0.05" value="8.50" style="width:74px;" />
+                <span>%</span>
+              </div>
+            </div>
+            <input id="emiRateRange" type="range" class="kredza-range" min="6" max="28" step="0.05" value="8.50" />
+            <div class="emi-presets-row" aria-label="Quick interest rates">
+              <button type="button" class="emi-preset-chip is-active" data-set-rate="8.50">8.50%</button>
+              <button type="button" class="emi-preset-chip" data-set-rate="10.85">10.85%</button>
+              <button type="button" class="emi-preset-chip" data-set-rate="12.50">12.50%</button>
+              <button type="button" class="emi-preset-chip" data-set-rate="15.00">15.00%</button>
+            </div>
+          </div>
+
+          <!-- Tenure -->
+          <div class="emi-slider-block" style="margin-bottom:0;">
+            <div class="emi-slider-head">
+              <label for="emiTenureRange">Tenure (Months)</label>
+              <div class="emi-num-box">
+                <input id="emiTenureInput" type="number" class="emi-num-input" min="6" max="360" step="1" value="240" style="width:74px;" />
+                <span>mo</span>
+              </div>
+            </div>
+            <input id="emiTenureRange" type="range" class="kredza-range" min="6" max="360" step="6" value="240" />
+            <div class="emi-presets-row" aria-label="Quick tenures">
+              <button type="button" class="emi-preset-chip" data-set-tenure="12">1 Yr</button>
+              <button type="button" class="emi-preset-chip" data-set-tenure="36">3 Yrs</button>
+              <button type="button" class="emi-preset-chip" data-set-tenure="60">5 Yrs</button>
+              <button type="button" class="emi-preset-chip" data-set-tenure="120">10 Yrs</button>
+              <button type="button" class="emi-preset-chip is-active" data-set-tenure="240">20 Yrs</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Card: Live Summary + Formula Logic + PDF & kredza.in CTA -->
+        <section class="tool-card">
+          <h2 class="emi-section-sub">Estimated Repayment Summary</h2>
+
+          <div class="emi-summary-navy">
+            <div>
+              <small>MONTHLY EMI</small>
+              <div class="emi-main-val" id="resMonthlyEmi">INR 21,696</div>
+            </div>
+            <div style="text-align:right;">
+              <small>TOTAL AMOUNT PAYABLE</small>
+              <div class="emi-total-val" id="resTotalPayable">INR 52,06,939</div>
+            </div>
+          </div>
+
+          <div class="emi-metrics-trio">
+            <div class="emi-metric-cell">
+              <small>LOAN PRINCIPAL</small>
+              <strong id="resPrincipal">INR 25,00,000</strong>
+            </div>
+            <div class="emi-metric-cell">
+              <small>TOTAL INTEREST</small>
+              <strong id="resInterest">INR 27,06,939</strong>
+            </div>
+            <div class="emi-metric-cell">
+              <small>TENURE</small>
+              <strong id="resTenure">240 months</strong>
+            </div>
+          </div>
+
+          <div class="emi-split-bar" aria-hidden="true">
+            <div class="emi-split-principal" id="splitPrincipalBar" style="width:48%;"></div>
+          </div>
+          <div class="emi-split-legend">
+            <span id="legendPrincipalPct">Principal: 48.0%</span>
+            <span id="legendInterestPct">Interest: 52.0%</span>
+          </div>
+
+          <!-- Transparent Mathematical Formula Breakdown -->
+          <div class="emi-formula-card">
+            <h3>HOW THIS ESTIMATE WAS CALCULATED</h3>
+            <code class="emi-formula-code">EMI = P &times; r &times; (1 + r)^n / ((1 + r)^n &minus; 1)</code>
+            <p class="emi-formula-lines" id="formulaBreakdownText">
+              P = loan principal (INR 25,00,000) | r = monthly interest rate | n = 240 monthly instalments<br />
+              Monthly rate (r) = 8.50% / 12 / 100 = <strong>0.0070833</strong><br />
+              Annual interest rate: <strong>8.50%</strong> | Tenure: <strong>20 years (240 months)</strong>
+            </p>
+          </div>
+
+          <div class="emi-actions-row">
+            <button type="button" id="downloadPdfBtn" class="tool-btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download PDF Report
+            </button>
+            <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="tool-btn-secondary">
+              Check Loan Eligibility &rarr;
+            </a>
+          </div>
+
+          <div class="emi-cta-banner">
+            Explore your bank &amp; NBFC options at <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer">www.kredza.in &mdash; Visit Kredza</a>
+          </div>
+          <p class="ifsc-status-msg" id="pdfStatusMsg" style="text-align:center;"></p>
+        </section>
+      </div>
+
+      <!-- Month-Wise Repayment Schedule Preview -->
+      <section class="tool-card schedule-section">
+        <div class="schedule-head-bar">
+          <div>
+            <h2>Month-wise Repayment Schedule</h2>
+            <p id="scheduleSubtitle" style="margin:4px 0 0; font-size:13px; color:var(--text-secondary);">Loan: INR 25,00,000 | Rate: 8.50% p.a. | EMI: INR 21,696</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="toggleAllRowsBtn" class="tool-btn-secondary" style="height:38px; padding:0 16px; font-size:13px;">Show All 240 Months</button>
+            <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="tool-btn-primary" style="height:38px; padding:0 16px; font-size:13px;">Apply at kredza.in &rarr;</a>
+          </div>
+        </div>
+
+        <div class="schedule-table-wrap">
+          <table class="schedule-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>DUE MONTH</th>
+                <th>OPENING</th>
+                <th>EMI</th>
+                <th>PRINCIPAL</th>
+                <th>INTEREST</th>
+                <th>CLOSING</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleTableBody"></tbody>
+          </table>
+        </div>
+        <p style="margin:10px 0 0; font-size:12px; color:var(--text-muted);">
+          Figures are rounded to the nearest rupee. Final instalment may vary slightly due to rounding. Download the full PDF report above for all monthly rows.
+        </p>
+      </section>
+
+      <!-- Comprehensive SEO Guide & Calculator FAQs -->
+      <article class="seo-guide-section">
+        <div class="tool-card">
+          <h2 style="margin:0 0 8px; font-family:var(--font-display); font-size:24px; color:var(--navy);">
+            Complete Guide to Loan EMI Calculation &amp; Repayment Planning
+          </h2>
+          <p style="margin:0; font-size:14.5px; color:var(--text-secondary); line-height:1.65;">
+            Before applying for a Personal Loan, Home Loan, Business Loan, or Vehicle Loan with any Bank or NBFC in India, calculating your Equated Monthly Instalment (EMI) helps you evaluate monthly affordability (FOIR) and total borrowing cost. Kredza's interactive EMI &amp; Amortization Calculator uses the standard RBI-compliant reducing balance formula so you see exact principal-vs-interest splits before submitting your application on <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="inline-brand-link">kredza.in</a>.
+          </p>
+
+          <div class="seo-guide-grid">
+            <div class="seo-guide-card">
+              <h3>1. Reducing Balance EMI Formula Explained</h3>
+              <p>Indian Banks and NBFCs compute EMIs using the reducing-balance method where interest is charged only on the outstanding principal each month:</p>
+              <ul>
+                <li><strong>P (Loan Principal):</strong> Total amount sanctioned and disbursed by your lender.</li>
+                <li><strong>r (Monthly Interest Rate):</strong> Annual interest rate divided by 12 months and 100 (e.g., 8.50% &divide; 12 &divide; 100 = <code>0.0070833</code>).</li>
+                <li><strong>n (Tenure in Months):</strong> Total number of monthly EMI instalments across your loan duration.</li>
+              </ul>
+            </div>
+
+            <div class="seo-guide-card">
+              <h3>2. Key Factors Affecting Your Monthly EMI</h3>
+              <ul>
+                <li><strong>Interest Rate &amp; CIBIL Score:</strong> A 750+ CIBIL score qualifies you for lower partner rates (from 10.85% p.a. on personal loans and 8.50% p.a. on home loans).</li>
+                <li><strong>Repayment Tenure:</strong> Longer tenures reduce monthly EMI burden, while shorter tenures drastically reduce total interest paid.</li>
+                <li><strong>Existing EMIs &amp; FOIR:</strong> Lenders typically prefer total EMIs (existing + new) staying below 50%–55% of net monthly income.</li>
+              </ul>
+            </div>
+
+            <div class="seo-guide-card">
+              <h3>3. How a Month-Wise Schedule Saves You Money</h3>
+              <p>In the early months of a loan, a larger share of every EMI goes toward interest. Reviewing Kredza's month-by-month repayment schedule reveals your exact closing balance at any month, helping you plan part-prepayments during bonus cycles to cut years off your tenure.</p>
+            </div>
+
+            <div class="seo-guide-card">
+              <h3>4. Ready to Compare Personalized Bank Offers?</h3>
+              <p>Once your EMI budget is set, visit <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="inline-brand-link">kredza.in</a> to match your income and CIBIL profile against leading RBI-licensed Banks and NBFCs without reckless hard bureau pulls.</p>
+              <div style="margin-top:14px;">
+                <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="tool-btn-primary" style="height:42px; font-size:14px; padding:0 20px;">
+                  Explore Loan Offers on kredza.in &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="emi-calculator.js" defer></script>
+</body>
+</html>

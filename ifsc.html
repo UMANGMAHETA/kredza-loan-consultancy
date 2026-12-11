@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Find Bank IFSC Code, MICR &amp; Branch Details | Kredza</title>
+  <meta name="description" content="Search any Indian bank IFSC code, MICR, branch address, contact number, and NEFT/RTGS/IMPS/UPI availability live by IFSC code or by State, City, Bank &amp; Branch on Kredza." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tools.css" />
+</head>
+<body>
+  <header id="main-nav" class="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-logo-link" aria-label="Kredza Home">
+        <img src="assets/kredza-logo-light.png" alt="Kredza" class="brand-logo-img" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link slide-border-bottom">Personal Loan</a>
+        <a href="ifsc.html" class="nav-link slide-border-bottom" style="color:var(--primary); font-weight:700;">Find IFSC</a>
+        <a href="pricing.html" class="nav-link slide-border-bottom">Loan Expert</a>
+        <a href="emi-calculator.html" class="nav-link slide-border-bottom">EMI Calculator</a>
+      </nav>
+
+      <div class="nav-utilities">
+        <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="header-cta-btn" style="display:inline-flex; align-items:center; justify-content:center;">Visit kredza.in &rarr;</a>
+      </div>
+
+      <div class="mobile-nav-actions">
+        <a href="apply.html" class="loan-in-60-button" aria-label="Apply for Loan">
+          <span class="loan-in-60-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+        </a>
+        <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <a href="index.html" class="mobile-nav-link">Home — Personal Loan</a>
+        <a href="ifsc.html" class="mobile-nav-link">Find IFSC Code</a>
+        <a href="emi-calculator.html" class="mobile-nav-link">EMI Calculator &amp; PDF</a>
+        <a href="pricing.html" class="mobile-nav-link">Get Loan Expert</a>
+        <a href="apply.html" class="header-cta-btn mobile-drawer-cta" style="display:inline-flex; align-items:center; justify-content:center;">Check Loan Offers &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tool-page-main">
+    <div class="container ifsc-shell">
+      <div class="tool-hero">
+        <span class="tool-eyebrow">RBI BANK &amp; BRANCH DIRECTORY</span>
+        <h1>Find Bank <span>IFSC Code</span> &amp; Branch Details</h1>
+        <p>Verify any Indian Bank's IFSC code, MICR, full address, and NEFT/RTGS/IMPS/UPI status—either directly by IFSC code or by selecting State, City, Bank &amp; Branch.</p>
+      </div>
+
+      <!-- Search Mode Switcher -->
+      <div class="tool-tabs-wrap">
+        <div class="tool-tabs-row" role="tablist" aria-label="IFSC search mode">
+          <button type="button" class="tool-tab-btn is-active" id="tabByDetails" role="tab" aria-selected="true">Search by City, Bank &amp; Branch</button>
+          <button type="button" class="tool-tab-btn" id="tabByIfsc" role="tab" aria-selected="false">Search by IFSC Code</button>
+        </div>
+      </div>
+
+      <!-- Mode 1: Search by State -> District -> City -> Bank / Branch -->
+      <section id="panelByDetails" class="tool-card">
+        <form id="ifscDetailsForm" class="tool-form-grid tool-form-grid-2" novalidate>
+          <div class="tool-field">
+            <label for="stateSelect">1. Select State</label>
+            <select id="stateSelect" class="tool-select">
+              <option value="">Loading states...</option>
+            </select>
+          </div>
+
+          <div class="tool-field">
+            <label for="districtSelect">2. Select District</label>
+            <select id="districtSelect" class="tool-select" disabled>
+              <option value="">Select District</option>
+            </select>
+          </div>
+
+          <div class="tool-field">
+            <label for="citySelect">3. Select City</label>
+            <select id="citySelect" class="tool-select" disabled>
+              <option value="">Select City</option>
+            </select>
+          </div>
+
+          <div class="tool-field">
+            <label for="centreSelect">4. Select Centre / Locality</label>
+            <select id="centreSelect" class="tool-select" disabled>
+              <option value="">Select Centre</option>
+            </select>
+          </div>
+
+          <div class="tool-field">
+            <label for="branchSearchInput">5. Filter by Bank or Branch Name</label>
+            <input id="branchSearchInput" type="text" class="tool-input" placeholder="Type e.g. HDFC, SBI, Adajan, Nariman..." disabled />
+          </div>
+
+          <div class="tool-field">
+            <label for="branchSelect">6. Select Branch (Shows IFSC &amp; Full Details)</label>
+            <select id="branchSelect" class="tool-select" disabled>
+              <option value="">Select Branch</option>
+            </select>
+          </div>
+        </form>
+
+        <p class="ifsc-status-msg" id="detailsStatusMsg"></p>
+      </section>
+
+      <!-- Mode 2: Search directly by IFSC Code -->
+      <section id="panelByIfsc" class="tool-card" hidden>
+        <form id="ifscCodeForm" class="tool-form-grid" novalidate>
+          <div class="tool-field">
+            <label for="ifscCodeInput">Enter 11-Character Bank IFSC Code</label>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <input
+                id="ifscCodeInput"
+                type="text"
+                class="tool-input"
+                maxlength="11"
+                placeholder="e.g. HDFC0000001 or SBIN0000300"
+                style="flex:1; min-width:220px; text-transform:uppercase; letter-spacing:0.05em;"
+                required
+              />
+              <button type="submit" id="ifscLookupBtn" class="tool-btn-primary">Find Branch Details &rarr;</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="ifsc-quick-chips">
+          <span style="font-size:12px; font-weight:600; color:var(--text-muted);">Try sample IFSC:</span>
+          <button type="button" class="ifsc-sample-chip" data-sample-ifsc="HDFC0000001">HDFC0000001</button>
+          <button type="button" class="ifsc-sample-chip" data-sample-ifsc="SBIN0000300">SBIN0000300</button>
+          <button type="button" class="ifsc-sample-chip" data-sample-ifsc="ICIC0000004">ICIC0000004</button>
+          <button type="button" class="ifsc-sample-chip" data-sample-ifsc="BARB0DBAKOT">BARB0DBAKOT</button>
+        </div>
+
+        <p class="ifsc-status-msg" id="codeStatusMsg"></p>
+      </section>
+
+      <!-- Live Branch & IFSC Result Card -->
+      <section id="ifscResultCard" class="ifsc-result-card" hidden aria-live="polite">
+        <div class="ifsc-result-head">
+          <div>
+            <span style="display:block; font-size:12px; color:rgba(255,255,255,0.72); font-weight:600;">VERIFIED BANK BRANCH</span>
+            <h2 id="resBankName" style="margin:2px 0 0; font-family:var(--font-display); font-size:22px; font-weight:700;">—</h2>
+            <p id="resBranchSubtitle" style="margin:2px 0 0; font-size:13.5px; color:rgba(255,255,255,0.84);">—</p>
+          </div>
+          <div class="ifsc-code-pill">
+            <div>
+              <span style="display:block; font-size:10px; color:rgba(255,255,255,0.72); font-weight:700;">IFSC CODE</span>
+              <strong id="resIfscCode">—</strong>
+            </div>
+            <button type="button" id="copyIfscBtn" class="ifsc-copy-btn">Copy</button>
+          </div>
+        </div>
+
+        <div class="ifsc-details-grid">
+          <div class="ifsc-detail-cell">
+            <small>Bank Name</small>
+            <strong id="resBankCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell">
+            <small>Branch Name</small>
+            <strong id="resBranchCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell">
+            <small>MICR Code</small>
+            <strong id="resMicrCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell">
+            <small>City &amp; District</small>
+            <strong id="resCityDistCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell">
+            <small>State</small>
+            <strong id="resStateCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell">
+            <small>Contact / SWIFT</small>
+            <strong id="resContactCell">—</strong>
+          </div>
+          <div class="ifsc-detail-cell" style="grid-column: 1 / -1;">
+            <small>Branch Address</small>
+            <strong id="resAddressCell">—</strong>
+          </div>
+        </div>
+
+        <div class="ifsc-rails-bar">
+          <div class="ifsc-rail-pills" id="resRailsWrap"></div>
+          <a href="https://www.kredza.in" target="_blank" rel="noopener noreferrer" class="tool-btn-primary" style="height:40px; padding:0 18px; font-size:13.5px;">
+            Apply Personal Loan at kredza.in &rarr;
+          </a>
+        </div>
+      </section>
+
+      <!-- SEO Info Cards -->
+      <section class="seo-guide-section">
+        <div class="seo-guide-grid">
+          <article class="seo-guide-card">
+            <h3>What is an IFSC Code?</h3>
+            <p>IFSC (Indian Financial System Code) is an 11-character alphanumeric code assigned by the RBI to uniquely identify every bank branch in India. The first 4 letters identify the bank (e.g., <strong>HDFC</strong>, <strong>SBIN</strong>), the 5th character is always <code>0</code>, and the last 6 characters identify the exact branch.</p>
+          </article>
+          <article class="seo-guide-card">
+            <h3>Why Correct IFSC Matters for Loan Disbursal</h3>
+            <p>During NEFT, RTGS, IMPS transfers, or loan disbursal and e-NACH ECS mandate setup, entering an accurate IFSC ensures funds credit directly to your verified salary account without delays or bounces.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="ifsc.js" defer></script>
+</body>
+</html>

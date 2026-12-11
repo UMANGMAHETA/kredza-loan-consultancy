@@ -1,0 +1,727 @@
+/* =========================================================
+   KREDZA TOOLS — Find IFSC & EMI Calculator + PDF Report
+   Matches Kredza's light airy Indigo / Navy / Lime system
+   ========================================================= */
+
+/* Solid backdrop on sticky header for tool pages */
+.main-nav {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid #EAE7FC;
+  backdrop-filter: blur(10px);
+}
+
+.tool-page-main {
+  padding-top: 96px;
+  padding-bottom: 72px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF9FF 45%, #F3F1FF 100%);
+  min-height: 100vh;
+}
+
+.tool-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 32px;
+}
+
+.tool-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 9999px;
+  background: #ECEAFF;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+
+.tool-hero h1 {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--navy);
+}
+
+.tool-hero h1 span {
+  color: var(--primary);
+}
+
+.tool-hero p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* Mode Switch Tabs (IFSC Tool) */
+.tool-tabs-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1px solid #DFDCFA;
+  box-shadow: 0 6px 20px rgba(75, 61, 246, 0.07);
+  margin: 0 auto 24px;
+}
+
+.tool-tabs-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.tool-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tool-tab-btn.is-active {
+  background: var(--cta-gradient);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(67, 52, 235, 0.26);
+}
+
+/* Cards */
+.tool-card {
+  background: #FFFFFF;
+  border: 1.5px solid #DEDAFB;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 14px 36px rgba(75, 61, 246, 0.07);
+}
+
+.tool-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .tool-form-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tool-form-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tool-field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.tool-input,
+.tool-select {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid #D9D5F5;
+  background: #FFFFFF;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tool-input:focus,
+.tool-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(75, 61, 246, 0.12);
+}
+
+.tool-btn-primary {
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 9999px;
+  border: none;
+  background: var(--cta-gradient);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(67, 52, 235, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.tool-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(67, 52, 235, 0.36);
+}
+
+.tool-btn-secondary {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--primary);
+  background: #FFFFFF;
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.tool-btn-secondary:hover {
+  background: #F4F2FF;
+}
+
+/* IFSC Layout & Result Card */
+.ifsc-shell {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.ifsc-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ifsc-sample-chip {
+  border: 1px solid #D9D5FA;
+  background: #F7F6FF;
+  color: var(--primary);
+  border-radius: 9999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ifsc-sample-chip:hover {
+  background: #ECEAFF;
+}
+
+.ifsc-status-msg {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.ifsc-status-msg.is-error {
+  color: #DC2626;
+}
+
+.ifsc-result-card {
+  margin-top: 22px;
+  background: #FFFFFF;
+  border: 1.5px solid #C6C0FA;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 14px 36px rgba(15, 27, 51, 0.08);
+}
+
+.ifsc-result-head {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.ifsc-code-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 8px 14px;
+}
+
+.ifsc-code-pill strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: var(--lime);
+}
+
+.ifsc-copy-btn {
+  border: none;
+  background: var(--lime);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ifsc-details-grid {
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .ifsc-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .ifsc-details-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ifsc-detail-cell {
+  background: #F8F7FF;
+  border: 1px solid #EAE7FC;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.ifsc-detail-cell small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.ifsc-detail-cell strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.ifsc-rails-bar {
+  padding: 0 24px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ifsc-rail-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rail-pill {
+  padding: 5px 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.rail-pill.is-off {
+  background: #F3F4F6;
+  color: #4B5563;
+}
+
+/* EMI Calculator Two-Column Layout */
+.emi-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .emi-layout-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.emi-section-sub {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #ECEAF8;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.emi-slider-block {
+  margin-bottom: 18px;
+}
+
+.emi-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.emi-slider-head label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.emi-num-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1.5px solid #D9D5F5;
+  border-radius: 10px;
+  padding: 4px 10px;
+  background: #FAF9FF;
+}
+
+.emi-num-box span {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.emi-num-input {
+  width: 112px;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: right;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.emi-presets-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.emi-preset-chip {
+  border: 1px solid #DFDCFA;
+  background: #FFFFFF;
+  color: var(--navy);
+  border-radius: 9999px;
+  padding: 4px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emi-preset-chip.is-active {
+  background: #ECEAFF;
+  border-color: var(--primary);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Deep Navy EMI Result Summary Card (Matched to PDF Page 1) */
+.emi-summary-navy {
+  background: var(--navy);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.emi-summary-navy small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+
+.emi-main-val {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.05;
+}
+
+.emi-total-val {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--lime);
+}
+
+.emi-metrics-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.emi-metric-cell {
+  background: #F7F6FF;
+  border: 1px solid #E5E2FA;
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.emi-metric-cell small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.emi-metric-cell strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.emi-split-bar {
+  height: 10px;
+  border-radius: 9999px;
+  background: #D9D5F5;
+  overflow: hidden;
+  margin-bottom: 6px;
+  display: flex;
+}
+
+.emi-split-principal {
+  background: var(--primary);
+  height: 100%;
+  transition: width 0.25s ease;
+}
+
+.emi-split-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 18px;
+}
+
+/* How Calculation Works Box (Matches PDF Section) */
+.emi-formula-card {
+  background: #F7F6FF;
+  border: 1px solid #DFDCFA;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.emi-formula-card h3 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  letter-spacing: 0.05em;
+}
+
+.emi-formula-code {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.emi-formula-lines {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.emi-actions-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 540px) {
+  .emi-actions-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.emi-cta-banner {
+  margin-top: 14px;
+  background: #ECEAFF;
+  border-radius: 12px;
+  padding: 11px 14px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.emi-cta-banner a {
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+/* Amortization Schedule Table */
+.schedule-section {
+  margin-top: 28px;
+}
+
+.schedule-head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.schedule-head-bar h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.schedule-table-wrap {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid #DFDCFA;
+}
+
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 640px;
+}
+
+.schedule-table thead th {
+  background: var(--navy);
+  color: #FFFFFF;
+  text-align: right;
+  padding: 11px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.schedule-table thead th:first-child,
+.schedule-table thead th:nth-child(2) {
+  text-align: left;
+}
+
+.schedule-table tbody td {
+  padding: 9px 12px;
+  text-align: right;
+  border-bottom: 1px solid #ECEAF8;
+  color: var(--navy);
+}
+
+.schedule-table tbody td:first-child,
+.schedule-table tbody td:nth-child(2) {
+  text-align: left;
+  font-weight: 600;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+  background: #F8F7FF;
+}
+
+/* SEO Editorial Content Section */
+.seo-guide-section {
+  margin-top: 36px;
+}
+
+.seo-guide-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+@media (min-width: 768px) {
+  .seo-guide-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.seo-guide-card {
+  background: #FAF9FF;
+  border: 1px solid #E5E2FA;
+  border-radius: 18px;
+  padding: 20px 22px;
+}
+
+.seo-guide-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.seo-guide-card p,
+.seo-guide-card li {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.seo-guide-card ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
