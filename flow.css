@@ -1911,3 +1911,20 @@ body.flow-white-page {
   color: var(--primary);
   text-decoration: underline;
 }
+
+.whatsapp-join-btn {
+  background: linear-gradient(90deg, #15803D 0%, #16A34A 100%) !important;
+  box-shadow: 0 8px 22px rgba(21, 128, 61, 0.28) !important;
+}
+
+.whatsapp-join-btn:hover {
+  box-shadow: 0 10px 26px rgba(21, 128, 61, 0.36) !important;
+}
+
+.wa-channel-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  max-width: 340px;
+}
