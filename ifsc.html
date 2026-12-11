@@ -58,55 +58,36 @@
       <div class="tool-hero">
         <span class="tool-eyebrow">RBI BANK &amp; BRANCH DIRECTORY</span>
         <h1>Find Bank <span>IFSC Code</span> &amp; Branch Details</h1>
-        <p>Verify any Indian Bank's IFSC code, MICR, full address, and NEFT/RTGS/IMPS/UPI status—either directly by IFSC code or by selecting State, City, Bank &amp; Branch.</p>
+        <p>Verify any Indian Bank's IFSC code, MICR, full address, and NEFT/RTGS/IMPS/UPI status—either directly by IFSC code or by selecting Bank, City &amp; Branch.</p>
       </div>
 
       <!-- Search Mode Switcher -->
       <div class="tool-tabs-wrap">
         <div class="tool-tabs-row" role="tablist" aria-label="IFSC search mode">
-          <button type="button" class="tool-tab-btn is-active" id="tabByDetails" role="tab" aria-selected="true">Search by City, Bank &amp; Branch</button>
+          <button type="button" class="tool-tab-btn is-active" id="tabByDetails" role="tab" aria-selected="true">Search by Bank, City &amp; Branch</button>
           <button type="button" class="tool-tab-btn" id="tabByIfsc" role="tab" aria-selected="false">Search by IFSC Code</button>
         </div>
       </div>
 
-      <!-- Mode 1: Search by State -> District -> City -> Bank / Branch -->
+      <!-- Mode 1: Search by Bank -> City -> Branch (Only 3 Dropdowns) -->
       <section id="panelByDetails" class="tool-card">
-        <form id="ifscDetailsForm" class="tool-form-grid tool-form-grid-2" novalidate>
+        <form id="ifscDetailsForm" class="tool-form-grid tool-form-grid-3" novalidate>
           <div class="tool-field">
-            <label for="stateSelect">1. Select State</label>
-            <select id="stateSelect" class="tool-select">
-              <option value="">Loading states...</option>
+            <label for="bankSelect">1. Select Bank</label>
+            <select id="bankSelect" class="tool-select">
+              <option value="">Loading banks...</option>
             </select>
           </div>
 
           <div class="tool-field">
-            <label for="districtSelect">2. Select District</label>
-            <select id="districtSelect" class="tool-select" disabled>
-              <option value="">Select District</option>
-            </select>
-          </div>
-
-          <div class="tool-field">
-            <label for="citySelect">3. Select City</label>
+            <label for="citySelect">2. Select City</label>
             <select id="citySelect" class="tool-select" disabled>
               <option value="">Select City</option>
             </select>
           </div>
 
           <div class="tool-field">
-            <label for="centreSelect">4. Select Centre / Locality</label>
-            <select id="centreSelect" class="tool-select" disabled>
-              <option value="">Select Centre</option>
-            </select>
-          </div>
-
-          <div class="tool-field">
-            <label for="branchSearchInput">5. Filter by Bank or Branch Name</label>
-            <input id="branchSearchInput" type="text" class="tool-input" placeholder="Type e.g. HDFC, SBI, Adajan, Nariman..." disabled />
-          </div>
-
-          <div class="tool-field">
-            <label for="branchSelect">6. Select Branch (Shows IFSC &amp; Full Details)</label>
+            <label for="branchSelect">3. Select Branch</label>
             <select id="branchSelect" class="tool-select" disabled>
               <option value="">Select Branch</option>
             </select>

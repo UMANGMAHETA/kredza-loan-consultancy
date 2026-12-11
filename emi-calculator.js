@@ -41,11 +41,31 @@
   const legendPrincipalPct = document.getElementById("legendPrincipalPct");
   const legendInterestPct = document.getElementById("legendInterestPct");
   const formulaBreakdownText = document.getElementById("formulaBreakdownText");
-  const scheduleSubtitle = document.getElementById("scheduleSubtitle");
-  const scheduleTableBody = document.getElementById("scheduleTableBody");
-  const toggleAllRowsBtn = document.getElementById("toggleAllRowsBtn");
   const downloadPdfBtn = document.getElementById("downloadPdfBtn");
   const pdfStatusMsg = document.getElementById("pdfStatusMsg");
+
+  // Preload actual transparent white+lime PNG logo for PDF navy header
+  let kredzaLogoDataUrl = null;
+  let kredzaLogoRatio = 3.57;
+  (() => {
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const w = img.naturalWidth || 1024;
+        const h = img.naturalHeight || 287;
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        kredzaLogoDataUrl = canvas.toDataURL("image/png");
+        kredzaLogoRatio = w / h;
+      } catch {
+        // Fallback vector mark remains active if canvas export fails
+      }
+    };
+    img.src = "assets/kredza-logo-dark.png";
+  })();
 
   // Pre-fill customer details from flow storage & URL query (?product=...)
   try {
@@ -89,7 +109,6 @@
     return { year, monthIdx };
   };
 
-  let showAllRows = false;
   let lastCalc = null;
 
   const computeSchedule = () => {
@@ -172,42 +191,42 @@
       Monthly rate (r) = ${c.annualRate.toFixed(2)}% / 12 / 100 = <strong>${c.r.toFixed(7)}</strong><br />
       Annual interest rate: <strong>${c.annualRate.toFixed(2)}%</strong> | Tenure: <strong>${yrsLabel} years (${c.n} months)</strong>
     `;
+  };
 
-    scheduleSubtitle.textContent = `Loan: INR ${fmtIN(c.P)} | Rate: ${c.annualRate.toFixed(2)}% p.a. | EMI: INR ${fmtIN(c.roundedEmi)}`;
-
-    const slice = showAllRows ? c.rows : c.rows.slice(0, 24);
-    scheduleTableBody.innerHTML = slice
-      .map(
-        (row) => `
-      <tr>
-        <td>${row.num}</td>
-        <td>${row.dueMonth}</td>
-        <td>${row.opening}</td>
-        <td>${row.emi}</td>
-        <td>${row.principal}</td>
-        <td>${row.interest}</td>
-        <td>${row.closing}</td>
-      </tr>`
-      )
-      .join("");
-
-    if (toggleAllRowsBtn) {
-      toggleAllRowsBtn.hidden = c.rows.length <= 24;
-      toggleAllRowsBtn.textContent = showAllRows
-        ? "Show First 24 Months"
-        : `Show All ${c.rows.length} Months`;
+  // Update slider filled track (--pct CSS var) and preset button active state
+  const syncSliderVisual = (rangeEl, chipsAttr) => {
+    if (!rangeEl) return;
+    const min = parseFloat(rangeEl.min) || 0;
+    const max = parseFloat(rangeEl.max) || 100;
+    const raw = parseFloat(rangeEl.value);
+    const val = Number.isNaN(raw) ? min : raw;
+    const pct = max > min ? Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100)) : 0;
+    rangeEl.style.setProperty("--pct", `${pct.toFixed(2)}%`);
+    if (chipsAttr) {
+      document.querySelectorAll(`[${chipsAttr}]`).forEach((btn) => {
+        const chipVal = parseFloat(btn.getAttribute(chipsAttr));
+        btn.classList.toggle("is-active", !Number.isNaN(chipVal) && Math.abs(chipVal - val) < 0.001);
+      });
     }
   };
 
   // Sync sliders & numeric inputs + preset buttons
   const bindPair = (rangeEl, numEl, chipsAttr, isFloat = false) => {
+    syncSliderVisual(rangeEl, chipsAttr);
     rangeEl.addEventListener("input", () => {
       numEl.value = isFloat ? Number(rangeEl.value).toFixed(2) : rangeEl.value;
+      syncSliderVisual(rangeEl, chipsAttr);
       computeSchedule();
     });
     numEl.addEventListener("input", () => {
       if (numEl.value === "") return;
-      rangeEl.value = numEl.value;
+      const min = parseFloat(rangeEl.min) || 0;
+      const max = parseFloat(rangeEl.max) || 100;
+      const v = parseFloat(numEl.value);
+      if (!Number.isNaN(v)) {
+        rangeEl.value = String(Math.max(min, Math.min(max, v)));
+      }
+      syncSliderVisual(rangeEl, chipsAttr);
       computeSchedule();
     });
     document.querySelectorAll(`[${chipsAttr}]`).forEach((btn) => {
@@ -215,7 +234,7 @@
         const val = btn.getAttribute(chipsAttr);
         numEl.value = val;
         rangeEl.value = val;
-        document.querySelectorAll(`[${chipsAttr}]`).forEach((b) => b.classList.toggle("is-active", b === btn));
+        syncSliderVisual(rangeEl, chipsAttr);
         computeSchedule();
       });
     });
@@ -228,13 +247,6 @@
   if (firstEmiMonthInput) firstEmiMonthInput.addEventListener("change", computeSchedule);
   if (loanProductSelect) loanProductSelect.addEventListener("change", computeSchedule);
 
-  if (toggleAllRowsBtn) {
-    toggleAllRowsBtn.addEventListener("click", () => {
-      showAllRows = !showAllRows;
-      renderUI();
-    });
-  }
-
   computeSchedule();
 
   /* -------------------------------------------------------
@@ -246,20 +258,24 @@
     doc.setFillColor(10, 23, 62);
     doc.rect(0, 0, pageWidth, 26, "F");
 
-    // Kredza Lime Rounded Icon + Indigo Diagonal Mark
-    doc.setFillColor(221, 249, 94);
-    doc.roundedRect(14, 7, 11, 11, 2.2, 2.2, "F");
-    doc.setFillColor(75, 61, 246);
-    doc.rect(16.2, 9.4, 1.8, 6.2, "F");
-    doc.setDrawColor(75, 61, 246);
-    doc.setLineWidth(1.5);
-    doc.line(18.0, 14.3, 22.8, 9.8);
-
-    // Kredza wordmark
-    doc.setTextColor(255, 255, 255);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(17);
-    doc.text("kredza", 27.5, 14.8);
+    if (kredzaLogoDataUrl) {
+      const logoH = 11.4;
+      const logoW = logoH * kredzaLogoRatio;
+      doc.addImage(kredzaLogoDataUrl, "PNG", 14, 7.3, logoW, logoH);
+    } else {
+      // Vector fallback if logo image wasn't loaded
+      doc.setFillColor(221, 249, 94);
+      doc.roundedRect(14, 7, 11, 11, 2.2, 2.2, "F");
+      doc.setFillColor(75, 61, 246);
+      doc.rect(16.2, 9.4, 1.8, 6.2, "F");
+      doc.setDrawColor(75, 61, 246);
+      doc.setLineWidth(1.5);
+      doc.line(18.0, 14.3, 22.8, 9.8);
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(17);
+      doc.text("kredza", 27.5, 14.8);
+    }
 
     // Right report subtitle
     doc.setFont("helvetica", "normal");

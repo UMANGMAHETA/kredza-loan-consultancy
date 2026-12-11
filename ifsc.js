@@ -1,12 +1,13 @@
 /* =========================================================
-   KREDZA — Live IFSC Finder (Razorpay + JustinClicks API)
-   Supports Search by State/District/City/Centre/Branch AND Direct IFSC Code
+   KREDZA — Live IFSC Finder (Bank -> City -> Branch + IFSC Code)
+   Powered by India IFSC API (api.dharun.dev) + Razorpay IFSC API
    ========================================================= */
 (function () {
   "use strict";
 
-  const JUSTIN_BASE = "https://bank-apis.justinclicks.com/API/V1/STATE/";
+  const DHARUN_BASE = "https://api.dharun.dev/v1";
   const RZP_BASE = "https://ifsc.razorpay.com/";
+  const BANK_CITIES_INDEX_URL = "assets/ifsc-bank-cities.json";
 
   // Mobile menu drawer toggle
   const mobileMenuBtn = document.getElementById("mobileMenuBtn");
@@ -53,7 +54,32 @@
   const resAddressCell = document.getElementById("resAddressCell");
   const resRailsWrap = document.getElementById("resRailsWrap");
 
-  const renderResult = (d) => {
+  // Normalize Razorpay API response OR Dharun API response into unified branch record
+  const normalizeRecord = (raw) => {
+    if (!raw) return null;
+    if (raw.BANK && raw.IFSC) return raw;
+    const bankObj = raw.bank || {};
+    return {
+      IFSC: raw.ifsc,
+      BANK: bankObj.name || raw.bankName || "—",
+      BANKCODE: bankObj.code || raw.bankCode || "",
+      BRANCH: raw.branch || "—",
+      ADDRESS: raw.address || "—",
+      CITY: raw.city || "—",
+      DISTRICT: raw.district || raw.city || "—",
+      STATE: raw.state || "—",
+      MICR: raw.micr || "",
+      CONTACT: raw.contact || "",
+      SWIFT: raw.swift || "",
+      NEFT: Boolean(raw.neft),
+      RTGS: Boolean(raw.rtgs),
+      IMPS: Boolean(raw.imps),
+      UPI: Boolean(raw.upi),
+    };
+  };
+
+  const renderResult = (raw) => {
+    const d = normalizeRecord(raw);
     if (!d) return;
     const bank = d.BANK || "—";
     const branch = d.BRANCH || "—";
@@ -71,7 +97,7 @@
     resBankCell.textContent = bank + (d.BANKCODE ? ` (${d.BANKCODE})` : "");
     resBranchCell.textContent = branch;
     resMicrCell.textContent = micr;
-    resCityDistCell.textContent = city === dist ? city : `${city} / ${dist}`;
+    resCityDistCell.textContent = city.toLowerCase() === dist.toLowerCase() ? city : `${city} / ${dist}`;
     resStateCell.textContent = state;
     resContactCell.textContent = contact + swift;
     resAddressCell.textContent = d.ADDRESS || "—";
@@ -106,65 +132,15 @@
   }
 
   /* -------------------------------------------------------
-     MODE 1: Cascading State -> District -> City -> Centre -> Branch
+     MODE 1: 3 Dropdowns Only — Bank -> City -> Branch (API)
      ------------------------------------------------------- */
-  const stateSelect = document.getElementById("stateSelect");
-  const districtSelect = document.getElementById("districtSelect");
+  const bankSelect = document.getElementById("bankSelect");
   const citySelect = document.getElementById("citySelect");
-  const centreSelect = document.getElementById("centreSelect");
-  const branchSearchInput = document.getElementById("branchSearchInput");
   const branchSelect = document.getElementById("branchSelect");
   const detailsStatusMsg = document.getElementById("detailsStatusMsg");
 
-  let currentBranches = [];
-  let branchMetaCache = new Map();
-  let indexingPromise = null;
-
-  const buildBranchOptions = (sel, items, placeholder) => {
-    const opts = [`<option value="">${placeholder}</option>`];
-    items.forEach((raw) => {
-      const cached = branchMetaCache.get(raw);
-      const label = cached
-        ? `${cached.BANK} — ${cached.BRANCH} (${cached.IFSC})`
-        : raw.replace(/\.json$/i, "");
-      opts.push(`<option value="${raw.replace(/"/g, "&quot;")}">${label}</option>`);
-    });
-    sel.innerHTML = opts.join("");
-    sel.disabled = items.length === 0;
-  };
-
-  const ensureBranchIndex = async (st, dist, city, centre) => {
-    if (indexingPromise) return indexingPromise;
-    const base =
-      JUSTIN_BASE +
-      encodeURIComponent(st) +
-      "/" +
-      encodeURIComponent(dist) +
-      "/" +
-      encodeURIComponent(city) +
-      "/" +
-      encodeURIComponent(centre) +
-      "/";
-
-    const subset = currentBranches.slice(0, 120);
-    indexingPromise = (async () => {
-      for (let i = 0; i < subset.length; i += 20) {
-        const batch = subset.slice(i, i + 20);
-        await Promise.all(
-          batch.map(async (file) => {
-            if (branchMetaCache.has(file)) return;
-            try {
-              const info = await fetchJson(base + encodeURIComponent(file));
-              branchMetaCache.set(file, info);
-            } catch {
-              // ignore individual branch fetch error
-            }
-          })
-        );
-      }
-    })();
-    return indexingPromise;
-  };
+  let bankCitiesIndex = {};
+  let currentBranchesByIfsc = new Map();
 
   const setDetailsStatus = (msg, isErr = false) => {
     detailsStatusMsg.textContent = msg;
@@ -176,15 +152,7 @@
     sel.disabled = true;
   };
 
-  const fillSelect = (sel, items, placeholder, isFileList = false) => {
-    const opts = [`<option value="">${placeholder}</option>`];
-    items.forEach((raw) => {
-      const label = isFileList ? raw.replace(/\.json$/i, "") : raw;
-      opts.push(`<option value="${raw.replace(/"/g, "&quot;")}">${label}</option>`);
-    });
-    sel.innerHTML = opts.join("");
-    sel.disabled = items.length === 0;
-  };
+  const escapeAttr = (str) => String(str).replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
   const fetchJson = async (url) => {
     const resp = await fetch(url);
@@ -192,180 +160,146 @@
     return resp.json();
   };
 
-  const loadStates = async () => {
-    setDetailsStatus("Loading Indian States...");
+  const loadInitialBankData = async () => {
+    setDetailsStatus("Loading RBI-listed banks...");
     try {
-      const list = await fetchJson(JUSTIN_BASE);
-      if (Array.isArray(list)) {
-        fillSelect(stateSelect, list, "Select State");
-        setDetailsStatus("Select State, District, City & Branch to find the exact IFSC code.");
-      }
+      const [b0, b1, b2, indexRes] = await Promise.all([
+        fetchJson(`${DHARUN_BASE}/banks?limit=100&offset=0`),
+        fetchJson(`${DHARUN_BASE}/banks?limit=100&offset=100`).catch(() => ({ data: [] })),
+        fetchJson(`${DHARUN_BASE}/banks?limit=100&offset=200`).catch(() => ({ data: [] })),
+        fetchJson(BANK_CITIES_INDEX_URL).catch(() => ({})),
+      ]);
+
+      bankCitiesIndex = indexRes || {};
+      const seen = new Set();
+      const banks = [];
+      [...(b0?.data || []), ...(b1?.data || []), ...(b2?.data || [])].forEach((b) => {
+        if (b && b.code && !seen.has(b.code)) {
+          seen.add(b.code);
+          banks.push(b);
+        }
+      });
+
+      const opts = ['<option value="">Select Bank</option>'];
+      banks.forEach((b) => {
+        const label = `${b.name} (${b.code})`;
+        opts.push(`<option value="${escapeAttr(b.code)}" data-name="${escapeAttr(b.name)}">${escapeAttr(label)}</option>`);
+      });
+
+      bankSelect.innerHTML = opts.join("");
+      bankSelect.disabled = banks.length === 0;
+      setDetailsStatus(`Loaded ${banks.length} Indian banks. Select a bank to list its cities.`);
     } catch {
-      setDetailsStatus("Could not load States automatically. You can also search directly by IFSC Code.", true);
+      setDetailsStatus("Unable to connect to IFSC API right now. Please try Search by IFSC Code tab.", true);
     }
   };
-  loadStates();
 
-  stateSelect.addEventListener("change", async () => {
-    const st = stateSelect.value;
-    resetSelect(districtSelect, "Select District");
+  bankSelect.addEventListener("change", async () => {
+    const bankCode = bankSelect.value;
+    const bankName = bankSelect.options[bankSelect.selectedIndex]?.dataset?.name || bankCode;
+
     resetSelect(citySelect, "Select City");
-    resetSelect(centreSelect, "Select Centre");
     resetSelect(branchSelect, "Select Branch");
-    branchSearchInput.value = "";
-    branchSearchInput.disabled = true;
-    currentBranches = [];
-    if (!st) return;
+    currentBranchesByIfsc.clear();
+    if (!bankCode) return;
 
-    setDetailsStatus("Loading Districts in " + st + "...");
-    try {
-      const list = await fetchJson(JUSTIN_BASE + encodeURIComponent(st) + "/");
-      fillSelect(districtSelect, list, "Select District");
-      setDetailsStatus(`Loaded ${list.length} districts in ${st}.`);
-    } catch {
-      setDetailsStatus("Unable to fetch districts for " + st + ".", true);
-    }
-  });
+    setDetailsStatus(`Loading cities for ${bankName}...`);
+    let cities = Array.isArray(bankCitiesIndex[bankCode]) ? bankCitiesIndex[bankCode] : [];
 
-  districtSelect.addEventListener("change", async () => {
-    const st = stateSelect.value;
-    const dist = districtSelect.value;
-    resetSelect(citySelect, "Select City");
-    resetSelect(centreSelect, "Select Centre");
-    resetSelect(branchSelect, "Select Branch");
-    branchSearchInput.value = "";
-    branchSearchInput.disabled = true;
-    currentBranches = [];
-    if (!dist) return;
-
-    setDetailsStatus("Loading Cities in " + dist + "...");
-    try {
-      const list = await fetchJson(JUSTIN_BASE + encodeURIComponent(st) + "/" + encodeURIComponent(dist) + "/");
-      fillSelect(citySelect, list, "Select City");
-      setDetailsStatus(`Select a City in ${dist}.`);
-      if (list.length === 1) {
-        citySelect.value = list[0];
-        citySelect.dispatchEvent(new Event("change"));
+    // Live API fallback if bank cities are not pre-indexed
+    if (cities.length === 0) {
+      try {
+        const citySet = new Set();
+        for (let offset = 0; offset < 500; offset += 100) {
+          const res = await fetchJson(`${DHARUN_BASE}/ifsc?bank=${encodeURIComponent(bankCode)}&limit=100&offset=${offset}`);
+          const rows = Array.isArray(res && res.data) ? res.data : [];
+          rows.forEach((r) => {
+            if (r.city) citySet.add(r.city.trim());
+          });
+          const total = (res.meta && res.meta.total) || rows.length;
+          if (offset + rows.length >= total || rows.length === 0) break;
+        }
+        cities = Array.from(citySet).sort((a, b) => a.localeCompare(b));
+      } catch {
+        setDetailsStatus(`Unable to fetch cities for ${bankName}.`, true);
+        return;
       }
-    } catch {
-      setDetailsStatus("Unable to fetch cities for " + dist + ".", true);
-    }
-  });
-
-  citySelect.addEventListener("change", async () => {
-    const st = stateSelect.value;
-    const dist = districtSelect.value;
-    const city = citySelect.value;
-    resetSelect(centreSelect, "Select Centre");
-    resetSelect(branchSelect, "Select Branch");
-    branchSearchInput.value = "";
-    branchSearchInput.disabled = true;
-    currentBranches = [];
-    if (!city) return;
-
-    setDetailsStatus("Loading Centres in " + city + "...");
-    try {
-      const list = await fetchJson(
-        JUSTIN_BASE + encodeURIComponent(st) + "/" + encodeURIComponent(dist) + "/" + encodeURIComponent(city) + "/"
-      );
-      fillSelect(centreSelect, list, "Select Centre");
-      setDetailsStatus(`Select Centre in ${city}.`);
-      if (list.length === 1) {
-        centreSelect.value = list[0];
-        centreSelect.dispatchEvent(new Event("change"));
-      }
-    } catch {
-      setDetailsStatus("Unable to fetch centres for " + city + ".", true);
-    }
-  });
-
-  centreSelect.addEventListener("change", async () => {
-    const st = stateSelect.value;
-    const dist = districtSelect.value;
-    const city = citySelect.value;
-    const centre = centreSelect.value;
-    resetSelect(branchSelect, "Select Branch");
-    branchSearchInput.value = "";
-    branchSearchInput.disabled = true;
-    currentBranches = [];
-    if (!centre) return;
-
-    setDetailsStatus("Loading Branches in " + centre + "...");
-    try {
-      const list = await fetchJson(
-        JUSTIN_BASE +
-          encodeURIComponent(st) +
-          "/" +
-          encodeURIComponent(dist) +
-          "/" +
-          encodeURIComponent(city) +
-          "/" +
-          encodeURIComponent(centre) +
-          "/"
-      );
-      currentBranches = Array.isArray(list) ? list : [];
-      branchMetaCache = new Map();
-      indexingPromise = null;
-      fillSelect(branchSelect, currentBranches, `Select Branch (${currentBranches.length} available)`, true);
-      branchSearchInput.disabled = currentBranches.length === 0;
-      setDetailsStatus(`Loaded ${currentBranches.length} branches. Pick a branch or type a Bank/Branch name to filter.`);
-    } catch {
-      setDetailsStatus("Unable to fetch branches for " + centre + ".", true);
-    }
-  });
-
-  branchSearchInput.addEventListener("input", async () => {
-    const q = branchSearchInput.value.trim().toLowerCase();
-    if (!q) {
-      buildBranchOptions(branchSelect, currentBranches, `Select Branch (${currentBranches.length} available)`);
-      return;
     }
 
-    if (branchMetaCache.size === 0 && currentBranches.length > 0) {
-      setDetailsStatus("Indexing bank names & branches...");
-      await ensureBranchIndex(stateSelect.value, districtSelect.value, citySelect.value, centreSelect.value);
-    }
-
-    const filtered = currentBranches.filter((raw) => {
-      if (raw.toLowerCase().includes(q)) return true;
-      const meta = branchMetaCache.get(raw);
-      if (!meta) return false;
-      return `${meta.BANK || ""} ${meta.BRANCH || ""} ${meta.IFSC || ""}`.toLowerCase().includes(q);
+    const opts = ['<option value="">Select City</option>'];
+    cities.forEach((c) => {
+      opts.push(`<option value="${escapeAttr(c)}">${escapeAttr(c)}</option>`);
     });
-    buildBranchOptions(branchSelect, filtered, `Select Branch (${filtered.length} matching)`);
+    citySelect.innerHTML = opts.join("");
+    citySelect.disabled = cities.length === 0;
     setDetailsStatus(
-      filtered.length
-        ? `Showing ${filtered.length} matching branch(es) for "${branchSearchInput.value.trim()}".`
-        : `No indexed branches matched "${branchSearchInput.value.trim()}". Clear filter to view all.`
+      cities.length
+        ? `Loaded ${cities.length} cities for ${bankName}. Select a city to list branches.`
+        : `No active cities found for ${bankName}.`
     );
   });
 
-  branchSelect.addEventListener("change", async () => {
-    const branchFile = branchSelect.value;
-    if (!branchFile) return;
-    const st = stateSelect.value;
-    const dist = districtSelect.value;
+  citySelect.addEventListener("change", async () => {
+    const bankCode = bankSelect.value;
+    const bankName = bankSelect.options[bankSelect.selectedIndex]?.dataset?.name || bankCode;
     const city = citySelect.value;
-    const centre = centreSelect.value;
 
-    setDetailsStatus("Fetching IFSC & Bank details...");
+    resetSelect(branchSelect, "Select Branch");
+    currentBranchesByIfsc.clear();
+    if (!bankCode || !city) return;
+
+    setDetailsStatus(`Fetching ${bankName} branches in ${city}...`);
     try {
-      const data = await fetchJson(
-        JUSTIN_BASE +
-          encodeURIComponent(st) +
-          "/" +
-          encodeURIComponent(dist) +
-          "/" +
-          encodeURIComponent(city) +
-          "/" +
-          encodeURIComponent(centre) +
-          "/" +
-          encodeURIComponent(branchFile)
+      const allBranches = [];
+      for (let offset = 0; offset < 600; offset += 100) {
+        const res = await fetchJson(
+          `${DHARUN_BASE}/ifsc?bank=${encodeURIComponent(bankCode)}&city=${encodeURIComponent(city)}&limit=100&offset=${offset}`
+        );
+        const rows = Array.isArray(res && res.data) ? res.data : [];
+        allBranches.push(...rows);
+        const total = (res.meta && res.meta.total) || allBranches.length;
+        if (allBranches.length >= total || rows.length === 0) break;
+      }
+
+      allBranches.sort((a, b) => (a.branch || "").localeCompare(b.branch || ""));
+      const opts = ['<option value="">Select Branch</option>'];
+      allBranches.forEach((b) => {
+        currentBranchesByIfsc.set(b.ifsc, b);
+        opts.push(`<option value="${escapeAttr(b.ifsc)}">${escapeAttr(b.branch)} (${escapeAttr(b.ifsc)})</option>`);
+      });
+
+      branchSelect.innerHTML = opts.join("");
+      branchSelect.disabled = allBranches.length === 0;
+      setDetailsStatus(
+        allBranches.length
+          ? `Found ${allBranches.length} branch(es) of ${bankName} in ${city}. Select a branch for full IFSC details.`
+          : `No branches matched ${city} for ${bankName}.`
       );
-      renderResult(data);
-      setDetailsStatus(`✓ Found ${data.BANK} — ${data.BRANCH} (IFSC: ${data.IFSC})`);
     } catch {
-      setDetailsStatus("Could not load details for the selected branch.", true);
+      setDetailsStatus(`Unable to fetch branches in ${city} for ${bankName}.`, true);
+    }
+  });
+
+  branchSelect.addEventListener("change", async () => {
+    const ifsc = branchSelect.value;
+    if (!ifsc) return;
+
+    const cached = currentBranchesByIfsc.get(ifsc);
+    if (cached) {
+      renderResult(cached);
+    }
+    setDetailsStatus(`Verifying live details for ${ifsc}...`);
+    try {
+      const rzp = await fetchJson(RZP_BASE + encodeURIComponent(ifsc));
+      renderResult(rzp);
+      setDetailsStatus(`✓ Found ${rzp.BANK} — ${rzp.BRANCH} (IFSC: ${rzp.IFSC})`);
+    } catch {
+      if (cached) {
+        const norm = normalizeRecord(cached);
+        setDetailsStatus(`✓ Found ${norm.BANK} — ${norm.BRANCH} (IFSC: ${norm.IFSC})`);
+      } else {
+        setDetailsStatus("Could not load details for the selected branch.", true);
+      }
     }
   });
 
@@ -394,6 +328,16 @@
       renderResult(data);
       setCodeStatus(`✓ Verified ${data.BANK} — ${data.BRANCH}`);
     } catch {
+      try {
+        const fallback = await fetchJson(`${DHARUN_BASE}/ifsc/${encodeURIComponent(code)}`);
+        if (fallback && fallback.data) {
+          renderResult(fallback.data);
+          setCodeStatus(`✓ Verified ${fallback.data.bank?.name || ""} — ${fallback.data.branch}`);
+          return;
+        }
+      } catch {
+        // ignore fallback failure
+      }
       setCodeStatus("IFSC code not found. Please verify and try again.", true);
     }
   };
@@ -410,4 +354,7 @@
       lookupByIfsc(btn.dataset.sampleIfsc);
     });
   });
+
+  // Boot Mode 1
+  loadInitialBankData();
 })();
