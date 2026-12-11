@@ -504,10 +504,11 @@ body.flow-white-page {
 }
 
 .flow-next-btn {
-  flex: 1;
+  flex: 0 0 auto;
   width: 100%;
   max-width: 360px;
   height: 50px;
+  min-height: 50px;
   border-radius: 9999px;
   border: none;
   background: #DCDADF;
@@ -517,6 +518,10 @@ body.flow-white-page {
   font-weight: 600;
   cursor: not-allowed;
   transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.flow-btn-row .flow-next-btn {
+  flex: 1 1 auto;
 }
 
 .flow-next-btn.is-ready,
