@@ -799,7 +799,7 @@
     } catch {
       // ignore storage errors
     }
-    window.location.href = "apply.html";
+    window.location.replace("apply.html");
   };
 
   function wireModalTriggers(root = document) {

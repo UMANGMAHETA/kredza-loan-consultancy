@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Payment Failed — Retry Unlock Loan Expert | Kredza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-gradient-page" data-flow-page="failed">
+  <main class="flow-shell flow-shell-wide">
+    <div class="pricing-topbar">
+      <div class="pricing-topbar-left">
+        <a href="pricing.html" class="flow-back-link" aria-label="Back to checkout">&lsaquo;</a>
+        <a href="apply.html" aria-label="Kredza Mobile Step">
+          <img src="assets/kredza-logo-light.png" alt="Kredza" class="pricing-brand-logo" />
+        </a>
+      </div>
+      <span class="status-badge-failed">Payment Unsuccessful</span>
+    </div>
+
+    <section class="status-result-card">
+      <div class="failed-cross-circle" aria-hidden="true">✕</div>
+      <h1>Payment Failed</h1>
+      <p class="status-lead">
+        We could not complete your <strong>₹999.00</strong> payment for the <strong>Expert Access Card</strong>. No charge has been applied—if debited by your bank, it auto-refunds within 5–7 business days.
+      </p>
+
+      <dl class="receipt-dl receipt-dl-failed">
+        <div class="receipt-row">
+          <dt>Reference ID</dt>
+          <dd id="pfRefId">#KRZ000000</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Selected Lender</dt>
+          <dd id="pfLenderName">HDFC Bank</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Attempted Amount</dt>
+          <dd>₹999.00</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Payment Method</dt>
+          <dd id="pfPayMethod">UPI</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Status</dt>
+          <dd style="color:#DC2626; font-weight:700;" id="pfReason">Transaction declined / timed out</dd>
+        </div>
+      </dl>
+
+      <div class="status-actions">
+        <a href="pricing.html?retry=1" id="retryPayBtn" class="lender-apply-btn status-cta-link">Retry Payment (₹999) &rarr;</a>
+        <a href="pricing.html" class="status-secondary-link">Change Payment Method</a>
+      </div>
+
+      <p class="pricing-disclosure" style="margin-top:16px;">
+        Need assistance? Email <a href="mailto:support@kredza.in">support@kredza.in</a> with your Reference ID.
+      </p>
+    </section>
+  </main>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>

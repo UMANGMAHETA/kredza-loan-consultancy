@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Thank You — Expert Access Card Activated | Kredza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-gradient-page" data-flow-page="thankyou">
+  <main class="flow-shell flow-shell-wide">
+    <div class="pricing-topbar">
+      <a href="apply.html" aria-label="Kredza Mobile Step">
+        <img src="assets/kredza-logo-light.png" alt="Kredza" class="pricing-brand-logo" />
+      </a>
+      <span class="status-badge-success">✓ Payment Verified</span>
+    </div>
+
+    <section class="status-result-card">
+      <div class="success-check-circle">✓</div>
+      <h1>Payment Successful! Thank You, <span id="tyFirstName">Applicant</span></h1>
+      <p class="status-lead">
+        Your <strong>Expert Access Card</strong> is now active for your <strong id="tyLenderName">HDFC Bank</strong> (<strong id="tyApprovedLimit">₹5,00,000</strong>) loan application.
+      </p>
+
+      <dl class="receipt-dl">
+        <div class="receipt-row">
+          <dt>Transaction ID</dt>
+          <dd id="tyTxnId">#TXN000000</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Reference ID</dt>
+          <dd id="tyRefId">#KRZ000000</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Card Name</dt>
+          <dd>Expert Access Card</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Card Ending In</dt>
+          <dd>•••• •••• •••• <span id="tyCardLast4">6178</span></dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Amount Paid</dt>
+          <dd>₹999.00 (incl. GST)</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Payment Method</dt>
+          <dd id="tyPayMethod">UPI</dd>
+        </div>
+        <div class="receipt-row">
+          <dt>Advisor Callback</dt>
+          <dd>Within 15 mins on +91 <span id="tyMobile">—</span></dd>
+        </div>
+      </dl>
+
+      <div class="status-actions">
+        <a href="apply.html" class="lender-apply-btn status-cta-link">Start Another Application &rarr;</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>

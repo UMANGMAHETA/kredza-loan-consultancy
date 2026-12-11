@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
-  <title>Digital Loan Application — Kredza Prime Membership (₹999)</title>
+  <title>Expert Access Card — Unlock Loan Expert | Kredza</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -15,7 +15,7 @@
     <div class="pricing-topbar">
       <div class="pricing-topbar-left">
         <a href="offers.html" class="flow-back-link" aria-label="Back to lender offers">&lsaquo;</a>
-        <a href="index.html" aria-label="Kredza Home">
+        <a href="apply.html" aria-label="Kredza Mobile Step">
           <img src="assets/kredza-logo-light.png" alt="Kredza" class="pricing-brand-logo" />
         </a>
       </div>
@@ -27,20 +27,20 @@
 
     <header class="pricing-hero">
       <h1>Digital Loan Application Process</h1>
-      <p>Activate Your Kredza Prime Membership &amp; Assign Your Dedicated Loan Expert</p>
+      <p>Activate Your Expert Access Card &amp; Unlock Your Dedicated Loan Expert</p>
     </header>
 
-    <!-- 2-Column Membership Pricing & Summary Layout (Kredza Brand Theme) -->
+    <!-- 2-Column Expert Access Card & Summary Layout (Kredza Brand Theme) -->
     <section id="pricingCard" class="membership-grid">
-      <!-- Left Main Card: Matched Offer Headline + Virtual Kredza Card + Breakdown + Pay CTA -->
+      <!-- Left Main Card -->
       <article class="membership-main-card">
         <h2 class="membership-offer-headline">
-          Activate Prime Membership To Fast-Track Your <span id="selectedLenderAmt">₹5,00,000.00</span> Pre-Matched <span id="selectedLenderName">HDFC Bank</span> Offer
+          Activate Expert Access Card To Fast-Track Your <span id="selectedLenderAmt">₹5,00,000.00</span> Pre-Matched <span id="selectedLenderName">HDFC Bank</span> Offer
         </h2>
         <div class="membership-divider"></div>
 
-        <!-- Personalized Kredza Prime Membership Virtual Card -->
-        <div class="kredza-vip-card" aria-label="Kredza Prime Consultancy Card">
+        <!-- Personalized Kredza Expert Access Card (Indigo + Navy + Lime Theme) -->
+        <div class="kredza-vip-card" aria-label="Kredza Expert Access Card">
           <div class="vip-card-top">
             <div class="vip-brand-row">
               <img src="assets/kredza-icon.png" alt="Kredza" class="vip-brand-icon" />
@@ -49,7 +49,7 @@
                 <span>LOAN CONSULTANCY</span>
               </div>
             </div>
-            <span class="vip-tier-label">Prime Membership</span>
+            <span class="vip-tier-label">Expert Access Card</span>
           </div>
           <div class="vip-card-body">
             <div class="vip-card-digits" aria-hidden="true">
@@ -62,7 +62,7 @@
           </div>
         </div>
 
-        <p class="membership-activate-lbl">Activate Now To Assign Your Dedicated Loan Expert</p>
+        <p class="membership-activate-lbl">Activate Now To Unlock Your Dedicated Loan Expert</p>
         <div class="membership-price-line">
           <span class="m-price-strike">₹1,999.00</span>
           <strong class="m-price-now">₹999.00</strong>
@@ -92,7 +92,7 @@
         </div>
 
         <button type="button" id="payExpertBtn" class="lender-apply-btn">
-          BUY NOW — PAY ₹999 &rarr;
+          Unlock Loan Expert &rarr;
         </button>
 
         <div class="checkout-pay-logos">
@@ -100,9 +100,9 @@
         </div>
 
         <p class="pricing-disclosure">
-          By paying ₹999, you agree to Kredza's <a href="terms.html">Terms &amp; Conditions</a>,
-          <a href="privacy.html">Privacy Policy</a>, <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>, and
-          <a href="disclaimer.html">Disclaimer</a>. Final loan sanction rests with partner Banks/NBFCs.
+          By paying ₹999, you agree to Kredza's <a href="terms.html" target="_blank">Terms &amp; Conditions</a>,
+          <a href="privacy.html" target="_blank">Privacy Policy</a>, <a href="refund-policy.html" target="_blank">Cancellation &amp; Refund Policy</a>, and
+          <a href="disclaimer.html" target="_blank">Disclaimer</a>. Final loan sanction rests with partner Banks/NBFCs.
         </p>
       </article>
 
@@ -143,9 +143,56 @@
         </div>
       </aside>
     </section>
-
-    <div id="expertConfirmedBox" class="offer-success-card" hidden></div>
   </main>
+
+  <!-- Kredza Secure Payment Gateway Modal -->
+  <div id="gatewayBackdrop" class="gateway-backdrop" hidden>
+    <div class="gateway-modal" role="dialog" aria-modal="true" aria-labelledby="gatewayTitle">
+      <div class="gateway-head">
+        <div class="gateway-merchant">
+          <img src="assets/kredza-icon.png" alt="Kredza" class="gateway-logo" />
+          <div>
+            <strong id="gatewayTitle">Kredza Secure Checkout</strong>
+            <span>Expert Access Card • Ref #<span id="gwRefId">KRZ000000</span></span>
+          </div>
+        </div>
+        <button type="button" id="gwCloseBtn" class="gateway-close" aria-label="Close payment gateway">&times;</button>
+      </div>
+
+      <div class="gateway-amount-strip">
+        <span>Payable Amount</span>
+        <strong>₹999.00</strong>
+      </div>
+
+      <div class="gateway-body" id="gatewayBody">
+        <p class="gateway-method-lbl">Selected Method: <strong id="gwSelectedMethod">UPI (GPay / PhonePe / Paytm)</strong></p>
+
+        <div class="gateway-input-group">
+          <label for="gwPayerInput" id="gwInputLabel">Enter UPI ID or Mobile Number</label>
+          <input id="gwPayerInput" type="text" class="gateway-input" placeholder="e.g. 9427247607@upi" />
+        </div>
+
+        <button type="button" id="gwConfirmPayBtn" class="lender-apply-btn">
+          Pay ₹999.00 Now &rarr;
+        </button>
+
+        <button type="button" id="gwFailPayBtn" class="gateway-fail-sim-btn">
+          Simulate Payment Failed (Test Retry Flow)
+        </button>
+
+        <div class="gateway-trust-foot">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          256-bit SSL Encrypted • Instant UPI / Card / NetBanking Verification
+        </div>
+      </div>
+
+      <div class="gateway-processing" id="gatewayProcessing" hidden>
+        <div class="gw-spinner" aria-hidden="true"></div>
+        <strong>Processing your payment...</strong>
+        <p>Please do not close or press back while we verify with your bank.</p>
+      </div>
+    </div>
+  </div>
 
   <script src="flow.js" defer></script>
 </body>

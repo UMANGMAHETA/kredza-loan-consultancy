@@ -65,10 +65,23 @@
 
   const page = document.body.dataset.flowPage;
 
+  // Lock navigation inside flow so browser/logo cannot bounce back past mobile step (apply.html)
+  const lockBackNavigation = () => {
+    try {
+      history.pushState(null, "", location.href);
+      window.addEventListener("popstate", () => {
+        history.pushState(null, "", location.href);
+      });
+    } catch {
+      // Ignore history API limits
+    }
+  };
+
   /* -------------------------------------------------------
-     PAGE 1: apply.html (Mobile Number)
+     PAGE 1: apply.html (Mobile Number — Back Floor)
      ------------------------------------------------------- */
   if (page === "mobile") {
+    lockBackNavigation();
     const mobileInput = document.getElementById("mobileInput");
     const mobileNextBtn = document.getElementById("mobileNextBtn");
     const mobileErr = document.getElementById("mobileErr");
@@ -718,7 +731,7 @@
   }
 
   /* -------------------------------------------------------
-     PAGE 7: pricing.html (Kredza Prime Membership ₹999)
+     PAGE 7: pricing.html (Expert Access Card + Gateway -> Thank You / Failed)
      ------------------------------------------------------- */
   if (page === "pricing") {
     const state = getFlowState();
@@ -733,8 +746,18 @@
     const cardValidToEl = document.getElementById("cardValidTo");
     const payBtns = Array.from(document.querySelectorAll("[data-pay-method]"));
     const payExpertBtn = document.getElementById("payExpertBtn");
-    const pricingCard = document.getElementById("pricingCard");
-    const expertConfirmedBox = document.getElementById("expertConfirmedBox");
+
+    // Payment Gateway Elements
+    const gatewayBackdrop = document.getElementById("gatewayBackdrop");
+    const gwCloseBtn = document.getElementById("gwCloseBtn");
+    const gwRefId = document.getElementById("gwRefId");
+    const gwSelectedMethod = document.getElementById("gwSelectedMethod");
+    const gwInputLabel = document.getElementById("gwInputLabel");
+    const gwPayerInput = document.getElementById("gwPayerInput");
+    const gwConfirmPayBtn = document.getElementById("gwConfirmPayBtn");
+    const gwFailPayBtn = document.getElementById("gwFailPayBtn");
+    const gatewayBody = document.getElementById("gatewayBody");
+    const gatewayProcessing = document.getElementById("gatewayProcessing");
 
     const lender = state.selectedLender || "HDFC Bank";
     const approvedAmt = Number(state.approvedAmount) || Number(state.requestedAmount) || 500000;
@@ -757,36 +780,131 @@
     if (cardValidFromEl) cardValidFromEl.textContent = fmtDate(today);
     if (cardValidToEl) cardValidToEl.textContent = fmtDate(sixMonthsLater);
 
-    let selectedPayMethod = "UPI (GPay / PhonePe / Paytm)";
+    let selectedPayMethod = state.expertPaymentMethod || "UPI (GPay / PhonePe / Paytm)";
+    const syncPayMethodUI = () => {
+      payBtns.forEach((b) => b.classList.toggle("is-selected", b.dataset.payMethod === selectedPayMethod));
+    };
+    syncPayMethodUI();
+
     payBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         selectedPayMethod = btn.dataset.payMethod;
-        payBtns.forEach((b) => b.classList.toggle("is-selected", b === btn));
+        syncPayMethodUI();
       });
     });
 
-    if (payExpertBtn) {
-      payExpertBtn.addEventListener("click", () => {
-        const saved = setFlowState({
-          expertPlanPaid: true,
-          expertPlanFee: 999,
-          expertPaymentMethod: selectedPayMethod,
-          lastStep: "expert_booked",
-        });
-        pricingCard.hidden = true;
-        expertConfirmedBox.hidden = false;
-        expertConfirmedBox.innerHTML = `
-          <div class="success-check-circle">✓</div>
-          <h2 style="margin:0 0 8px; font-size:22px; color:#0F1B33;">Kredza Prime Membership Activated!</h2>
-          <p style="margin:0 0 14px; font-size:14.5px; color:#5B5870; line-height:1.55;">
-            Thank you <strong>${saved.firstName || "Applicant"}</strong>! Your <strong>₹999 Get Loan Expert</strong> consultancy membership (${selectedPayMethod}) for <strong>${lender}</strong> (${formatINR(approvedAmt)}) is active.
-          </p>
-          <div style="background:#F5F4FF; border:1px solid #DFDCFA; border-radius:14px; padding:12px 16px; margin-bottom:18px; font-size:13.5px; color:#162340;">
-            Reference ID: <strong>#${saved.applicationId}</strong> • Callback within 15 mins on <strong>+91 ${saved.mobile || ""}</strong>
-          </div>
-          <a href="index.html" class="lender-apply-btn" style="display:inline-flex; align-items:center; justify-content:center; text-decoration:none; max-width:260px;">Back to Home</a>
-        `;
+    const openGateway = () => {
+      if (!gatewayBackdrop) return;
+      const ensured = ensureAppId(Object.assign({}, getFlowState()));
+      if (gwRefId) gwRefId.textContent = ensured.applicationId;
+      if (gwSelectedMethod) gwSelectedMethod.textContent = selectedPayMethod;
+      if (gwInputLabel && gwPayerInput) {
+        if (selectedPayMethod.includes("Card")) {
+          gwInputLabel.textContent = "Enter Last 4 Digits / Cardholder Name";
+          gwPayerInput.placeholder = "e.g. 4242 • " + applicantName;
+          gwPayerInput.value = applicantName;
+        } else if (selectedPayMethod.includes("Net Banking")) {
+          gwInputLabel.textContent = "Enter Your Bank Name";
+          gwPayerInput.placeholder = "e.g. HDFC / SBI / ICICI NetBanking";
+          gwPayerInput.value = lender;
+        } else {
+          gwInputLabel.textContent = "Enter UPI ID or Mobile Number";
+          gwPayerInput.placeholder = "e.g. 9427247607@upi";
+          gwPayerInput.value = state.mobile ? `${state.mobile}@upi` : "";
+        }
+      }
+      if (gatewayBody) gatewayBody.hidden = false;
+      if (gatewayProcessing) gatewayProcessing.hidden = true;
+      gatewayBackdrop.hidden = false;
+    };
+
+    const closeGateway = () => {
+      if (gatewayBackdrop) gatewayBackdrop.hidden = true;
+    };
+
+    if (payExpertBtn) payExpertBtn.addEventListener("click", openGateway);
+    if (gwCloseBtn) gwCloseBtn.addEventListener("click", closeGateway);
+    if (gatewayBackdrop) {
+      gatewayBackdrop.addEventListener("click", (e) => {
+        if (e.target === gatewayBackdrop && gatewayBody && !gatewayBody.hidden) closeGateway();
       });
     }
+
+    const executeGatewayOutcome = (isSuccess) => {
+      if (gatewayBody) gatewayBody.hidden = true;
+      if (gatewayProcessing) gatewayProcessing.hidden = false;
+      const txnId = "TXN" + Math.floor(10000000 + Math.random() * 89999999);
+      setTimeout(() => {
+        if (isSuccess) {
+          setFlowState({
+            expertPlanPaid: true,
+            paymentStatus: "success",
+            transactionId: txnId,
+            expertPlanFee: 999,
+            expertPaymentMethod: selectedPayMethod,
+            lastStep: "thankyou",
+          });
+          window.location.href = "thank-you.html";
+        } else {
+          setFlowState({
+            expertPlanPaid: false,
+            paymentStatus: "failed",
+            transactionId: txnId,
+            expertPlanFee: 999,
+            expertPaymentMethod: selectedPayMethod,
+            paymentFailureReason: `${selectedPayMethod} authorization failed or timed out`,
+            lastStep: "payment_failed",
+          });
+          window.location.href = "payment-failed.html";
+        }
+      }, 750);
+    };
+
+    if (gwConfirmPayBtn) {
+      gwConfirmPayBtn.addEventListener("click", () => executeGatewayOutcome(true));
+    }
+    if (gwFailPayBtn) {
+      gwFailPayBtn.addEventListener("click", () => executeGatewayOutcome(false));
+    }
+
+    if (new URLSearchParams(window.location.search).get("retry") === "1") {
+      openGateway();
+    }
+  }
+
+  /* -------------------------------------------------------
+     PAGE 8: thank-you.html (Payment Done)
+     ------------------------------------------------------- */
+  if (page === "thankyou") {
+    lockBackNavigation();
+    const state = getFlowState();
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    const approvedAmt = Number(state.approvedAmount) || Number(state.requestedAmount) || 500000;
+    setText("tyFirstName", state.firstName || "Applicant");
+    setText("tyLenderName", state.selectedLender || "HDFC Bank");
+    setText("tyApprovedLimit", formatINR(approvedAmt));
+    setText("tyTxnId", "#" + (state.transactionId || "TXN84920144"));
+    setText("tyRefId", "#" + (state.applicationId || "KRZ561012"));
+    setText("tyCardLast4", state.mobile && state.mobile.length >= 4 ? state.mobile.slice(-4) : "6178");
+    setText("tyPayMethod", state.expertPaymentMethod || "UPI");
+    setText("tyMobile", state.mobile || "9427247607");
+  }
+
+  /* -------------------------------------------------------
+     PAGE 9: payment-failed.html (Failed + Retry Payment)
+     ------------------------------------------------------- */
+  if (page === "failed") {
+    const state = getFlowState();
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    };
+    setText("pfRefId", "#" + (state.applicationId || "KRZ561012"));
+    setText("pfLenderName", state.selectedLender || "HDFC Bank");
+    setText("pfPayMethod", state.expertPaymentMethod || "UPI");
+    setText("pfReason", state.paymentFailureReason || "Transaction declined / timed out");
   }
 })();
