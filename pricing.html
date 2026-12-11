@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Get Loan Expert (₹999) — Kredza Loan Consultancy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-gradient-page" data-flow-page="pricing">
+  <main class="flow-shell flow-shell-pricing">
+    <div class="pricing-topbar">
+      <div class="pricing-topbar-left">
+        <a href="offers.html" class="flow-back-link" aria-label="Back to lender offers">&lsaquo;</a>
+        <a href="index.html" aria-label="Kredza Home">
+          <img src="assets/kredza-logo-light.png" alt="Kredza" class="pricing-brand-logo" />
+        </a>
+      </div>
+      <span class="pricing-secure-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        100% Transparent Fee
+      </span>
+    </div>
+
+    <header class="pricing-hero">
+      <span class="pricing-eyebrow">KREDZA LOAN CONSULTANCY</span>
+      <h1>Unlock Faster Sanction with a <span>Dedicated Loan Expert</span></h1>
+      <p>Get 1-on-1 human advisory, document pre-audit, and priority coordination with your matched Bank or NBFC.</p>
+    </header>
+
+    <!-- Selected Bank / NBFC Summary Pill -->
+    <div class="pricing-summary-pill">
+      <div class="lender-brand">
+        <img id="selectedLenderLogo" src="assets/banks/hdfc.svg" alt="Selected Lender" class="lender-brand-img" />
+        <div>
+          <span class="summary-meta-lbl">Matched Bank / NBFC</span>
+          <strong id="selectedLenderName" class="summary-meta-val">HDFC Bank</strong>
+        </div>
+      </div>
+      <div class="summary-right-col">
+        <span class="summary-meta-lbl">Est. Approved Limit</span>
+        <strong id="selectedLenderAmt" class="summary-limit-val">₹5,00,000</strong>
+      </div>
+    </div>
+
+    <!-- Clean 2-Column Modern Pricing & Checkout Grid -->
+    <section id="pricingCard" class="pricing-grid">
+      <!-- Left: Plan Benefits Card -->
+      <article class="pricing-plan-card">
+        <div class="plan-card-head">
+          <div>
+            <span class="plan-pop-pill">MOST POPULAR PLAN</span>
+            <h2>Get Loan Expert</h2>
+            <p>End-to-end personal loan consultancy until bank disbursal</p>
+          </div>
+          <div class="plan-price-col">
+            <div class="plan-price-row">
+              <span class="pricing-strike">₹1,999</span>
+              <strong class="pricing-price">₹999</strong>
+            </div>
+            <span class="pricing-save-tag">50% OFF • One-Time Fee</span>
+          </div>
+        </div>
+
+        <ul class="pricing-features">
+          <li>
+            <span class="p-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Dedicated Senior Loan Advisor</strong>
+              <p>Assigned within 15 minutes to handle your bank or NBFC file end-to-end.</p>
+            </div>
+          </li>
+          <li>
+            <span class="p-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Pre-Submission CIBIL &amp; Document Audit</strong>
+              <p>Prevent avoidable rejections by validating FOIR, KYC, and salary proofs first.</p>
+            </div>
+          </li>
+          <li>
+            <span class="p-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Multi-Bank &amp; NBFC Rate Coordination</strong>
+              <p>Compare and position your application for the lowest interest rate available.</p>
+            </div>
+          </li>
+          <li>
+            <span class="p-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Sanction Tracking &amp; Refund Protection</strong>
+              <p>Real-time follow-up until funds arrive, backed by our clear <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>.</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="plan-timeline-bar" aria-label="How expert onboarding works">
+          <div class="tl-step"><span>1</span> Expert Call in 15m</div>
+          <div class="tl-sep" aria-hidden="true"></div>
+          <div class="tl-step"><span>2</span> File &amp; CIBIL Check</div>
+          <div class="tl-sep" aria-hidden="true"></div>
+          <div class="tl-step"><span>3</span> Fast Sanction</div>
+        </div>
+      </article>
+
+      <!-- Right: Checkout Card -->
+      <aside class="pricing-checkout-card">
+        <h3>Order Summary</h3>
+        <dl class="checkout-dl">
+          <div class="checkout-row">
+            <dt>Applicant</dt>
+            <dd id="checkoutApplicant">Applicant</dd>
+          </div>
+          <div class="checkout-row">
+            <dt>Selected Lender</dt>
+            <dd id="checkoutLenderName">HDFC Bank</dd>
+          </div>
+          <div class="checkout-row">
+            <dt>Consultancy Plan</dt>
+            <dd>Get Loan Expert</dd>
+          </div>
+          <div class="checkout-row">
+            <dt>Standard Fee</dt>
+            <dd class="checkout-strike">₹1,999</dd>
+          </div>
+          <div class="checkout-total-row">
+            <dt>Total Payable <small>(incl. GST)</small></dt>
+            <dd>₹999</dd>
+          </div>
+        </dl>
+
+        <p class="checkout-pay-lbl">Choose Payment Method</p>
+        <div class="pay-methods-row" role="group" aria-label="Payment method">
+          <button type="button" class="pay-method-btn is-selected" data-pay-method="UPI (GPay / PhonePe / Paytm)">UPI / GPay</button>
+          <button type="button" class="pay-method-btn" data-pay-method="Credit / Debit Card">Card</button>
+          <button type="button" class="pay-method-btn" data-pay-method="Net Banking">Net Banking</button>
+        </div>
+
+        <button type="button" id="payExpertBtn" class="lender-apply-btn">
+          Unlock Loan Expert — ₹999 &rarr;
+        </button>
+
+        <div class="checkout-pay-logos">
+          <img src="assets/payment-options.png" alt="UPI, Google Pay, PhonePe, Paytm, Net Banking, Visa, MasterCard" />
+        </div>
+
+        <p class="pricing-disclosure">
+          By paying ₹999, you agree to Kredza's <a href="terms.html">Terms &amp; Conditions</a>,
+          <a href="privacy.html">Privacy Policy</a>, <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>, and
+          <a href="disclaimer.html">Disclaimer</a>. Final loan sanction rests with partner Banks/NBFCs.
+        </p>
+      </aside>
+    </section>
+
+    <div id="expertConfirmedBox" class="offer-success-card" hidden></div>
+  </main>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>

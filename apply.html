@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Welcome to Kredza — Enter Mobile Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-gradient-page" data-flow-page="mobile">
+  <main class="flow-shell">
+    <div class="welcome-brand-block">
+      <p class="welcome-to-lbl">Welcome to</p>
+      <img src="assets/kredza-logo-light.png" alt="Kredza" class="welcome-logo-img" />
+      <p class="welcome-tagline">Let's make you <strong>financially able</strong></p>
+    </div>
+
+    <form id="mobileForm" class="flow-center-card" novalidate>
+      <div>
+        <h1 class="flow-question">What's your<br /><strong>mobile number?</strong></h1>
+        <label class="pill-input-box" for="mobileInput">
+          <span class="pill-prefix">+91</span>
+          <input
+            id="mobileInput"
+            class="pill-input"
+            type="tel"
+            inputmode="numeric"
+            maxlength="10"
+            placeholder="Enter 10-digit mobile number"
+            autocomplete="tel-national"
+            required
+          />
+        </label>
+        <p class="input-error-msg" id="mobileErr"></p>
+      </div>
+
+      <div class="flow-footer-dock">
+        <div class="flow-btn-row">
+          <a href="index.html" class="circle-back-btn" aria-label="Back to Home">&lsaquo;</a>
+          <button type="submit" id="mobileNextBtn" class="flow-next-btn" disabled>Next</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>

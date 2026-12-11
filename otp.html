@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Verify OTP — Kredza Personal Loan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-gradient-page" data-flow-page="otp">
+  <main class="flow-shell">
+    <div class="flow-topbar">
+      <a href="apply.html" class="flow-back-link" aria-label="Back to mobile number">&lsaquo;</a>
+    </div>
+
+    <form id="otpForm" class="flow-center-card" novalidate>
+      <div>
+        <h1 class="flow-question">
+          We sent an OTP to
+          <span class="flow-highlight-phone" id="otpPhoneDisplay">9427247607</span>
+        </h1>
+
+        <div class="otp-boxes-row" role="group" aria-label="4-digit OTP">
+          <input type="password" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 1" />
+          <input type="password" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 2" />
+          <input type="password" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 3" />
+          <input type="password" inputmode="numeric" maxlength="1" class="otp-digit-input" aria-label="OTP digit 4" />
+        </div>
+
+        <p class="otp-resend-line">
+          <span id="resendTimer">Resend OTP in 26 seconds</span>
+          <button type="button" id="resendBtn" class="otp-resend-btn" hidden>Didn't receive the code? Resend OTP</button>
+        </p>
+        <p class="input-error-msg" id="otpErr"></p>
+      </div>
+
+      <div class="flow-footer-dock">
+        <label class="consent-inline-check">
+          <input type="checkbox" id="mainConsentCheck" />
+          <span>
+            I accept Kredza's <a href="terms.html" target="_blank">T&amp;Cs</a>,
+            <a href="privacy.html" target="_blank">Privacy Policy</a>,
+            <a href="disclaimer.html" target="_blank">Consultancy Disclaimer</a> explicitly and on continuing basis.
+          </span>
+        </label>
+
+        <button type="submit" id="otpNextBtn" class="flow-next-btn" disabled>Next</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Consent Confirmation Bottom Sheet Drawer (Screenshot 3) -->
+  <div id="consentBackdrop" class="sheet-backdrop" hidden>
+    <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Eligibility and communication consent">
+      <div class="sheet-check-list">
+        <label class="sheet-check-item">
+          <input type="checkbox" class="sheet-req-check" checked />
+          <span>I confirm that my household income exceeds ₹3 Lakhs per annum.</span>
+        </label>
+        <label class="sheet-check-item">
+          <input type="checkbox" class="sheet-req-check" checked />
+          <span>I allow Kredza to send me offers, directly or through its partners on WhatsApp.</span>
+        </label>
+        <label class="sheet-check-item">
+          <input type="checkbox" class="sheet-req-check" checked />
+          <span>I confirm that I can read, write and understand English.</span>
+        </label>
+        <label class="sheet-check-item">
+          <input type="checkbox" class="sheet-req-check" checked />
+          <span>I understand that this is a digital application journey and confirm that I am able to complete the process on my own.</span>
+        </label>
+      </div>
+      <button type="button" id="verifyOtpBtn" class="sheet-verify-btn">Verify OTP</button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Experience Loader (Screenshot 4) -->
+  <div id="experienceLoader" class="loader-screen" hidden aria-live="polite">
+    <div class="loader-orb-ring">
+      <img src="assets/kredza-icon.png" alt="Kredza" style="width:42px; height:42px; border-radius:10px; display:block;" />
+    </div>
+    <p class="loader-title">
+      Loading your<br />
+      <strong>Kredza</strong> experience!
+    </p>
+  </div>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>

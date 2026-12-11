@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Kredza Personal Loan Consultancy | Compare Bank &amp; NBFC Offers</title>
+  <meta name="description" content="Kredza is a loan consultancy &amp; matchmaking platform helping you compare personalized personal loan eligibility across top RBI-licensed Banks &amp; NBFCs, backed by dedicated Loan Expert assistance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       KREDZA 3D CLAY & 2D ICON SPRITE (Matched to Finnable)
+       ========================================================= -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="clayShadow" x="-20%" y="-20%" width="145%" height="150%">
+        <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#1E1568" flood-opacity="0.24"/>
+      </filter>
+      <linearGradient id="clayIndigo" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#7B70FF"/>
+        <stop offset="55%" stop-color="#4B3DF6"/>
+        <stop offset="100%" stop-color="#281CA8"/>
+      </linearGradient>
+      <linearGradient id="clayDeep" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3E32B8"/>
+        <stop offset="100%" stop-color="#17105E"/>
+      </linearGradient>
+      <linearGradient id="clayPastel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF"/>
+        <stop offset="45%" stop-color="#E4E0FF"/>
+        <stop offset="100%" stop-color="#B9B0FF"/>
+      </linearGradient>
+      <linearGradient id="clayGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFE97D"/>
+        <stop offset="55%" stop-color="#F6B93B"/>
+        <stop offset="100%" stop-color="#D97706"/>
+      </linearGradient>
+    </defs>
+
+    <!-- 3D: Flexible Loan Options (Stacked cards + toggle slider panel) -->
+    <symbol id="icon-3d-cards" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <rect x="20" y="18" width="58" height="38" rx="9" transform="rotate(-12 49 37)" fill="url(#clayDeep)"/>
+        <rect x="24" y="25" width="58" height="38" rx="9" transform="rotate(-4 53 44)" fill="url(#clayIndigo)"/>
+        <rect x="27" y="34" width="22" height="5" rx="2.5" transform="rotate(-4 38 36)" fill="#FFFFFF" fill-opacity="0.5"/>
+        <!-- Front lavender toggle panel -->
+        <rect x="16" y="48" width="60" height="34" rx="10" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect x="24" y="56" width="26" height="8" rx="4" fill="#4B3DF6"/>
+        <circle cx="45" cy="60" r="5" fill="#FFFFFF"/>
+        <rect x="24" y="68" width="26" height="8" rx="4" fill="#B9B0FF"/>
+        <circle cx="29" cy="72" r="5" fill="#4B3DF6"/>
+        <circle cx="62" cy="66" r="8" fill="url(#clayIndigo)"/>
+        <path d="M58 66h8M62 62v8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Checklist Document (Minimal Docs + Required Docs) -->
+    <symbol id="icon-3d-checklist" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Curled back sheet -->
+        <rect x="34" y="14" width="46" height="62" rx="10" transform="rotate(9 57 45)" fill="#BDB5FF"/>
+        <!-- Extruded edge -->
+        <rect x="24" y="20" width="50" height="64" rx="11" fill="#2A208E"/>
+        <!-- Front glossy sheet -->
+        <rect x="21" y="18" width="50" height="64" rx="11" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- Bullet lines -->
+        <circle cx="32" cy="34" r="3" fill="#4B3DF6"/>
+        <rect x="39" y="31.5" width="22" height="5" rx="2.5" fill="#7D74FF"/>
+        <circle cx="32" cy="46" r="3" fill="#4B3DF6"/>
+        <rect x="39" y="43.5" width="20" height="5" rx="2.5" fill="#9D96FF"/>
+        <circle cx="32" cy="58" r="3" fill="#4B3DF6"/>
+        <rect x="39" y="55.5" width="16" height="5" rx="2.5" fill="#9D96FF"/>
+        <!-- Raised 3D checkmark badge -->
+        <circle cx="28" cy="70" r="14" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M22 70l4.2 4.2 8-8.4" stroke="#DDF95E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Stopwatch with speed streaks (Quick Disbursal / CIBIL / 10 sec) -->
+    <symbol id="icon-3d-stopwatch" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Speed streaks -->
+        <rect x="8" y="38" width="18" height="4.5" rx="2.2" fill="#8B80FF"/>
+        <rect x="5" y="49" width="22" height="4.5" rx="2.2" fill="#4B3DF6"/>
+        <rect x="11" y="60" width="15" height="4.5" rx="2.2" fill="#8B80FF"/>
+        <!-- Top crown -->
+        <rect x="49" y="13" width="12" height="10" rx="3" fill="url(#clayDeep)"/>
+        <rect x="45" y="10" width="20" height="6" rx="3" fill="url(#clayIndigo)"/>
+        <rect x="72" y="22" width="8" height="10" rx="3" transform="rotate(35 76 27)" fill="url(#clayIndigo)"/>
+        <!-- 3D Body rim -->
+        <circle cx="57" cy="54" r="30" fill="url(#clayDeep)"/>
+        <circle cx="54" cy="52" r="29" fill="url(#clayIndigo)"/>
+        <!-- Glossy clock face -->
+        <circle cx="54" cy="52" r="21" fill="url(#clayPastel)"/>
+        <circle cx="54" cy="52" r="3.5" fill="#1D156B"/>
+        <path d="M54 52V39M54 52l10 6" stroke="#4B3DF6" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Tilted Smartphone + Gear (100% Digital Process) -->
+    <symbol id="icon-3d-phone" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <g transform="rotate(-10 50 50)">
+          <rect x="30" y="15" width="44" height="72" rx="11" fill="url(#clayDeep)"/>
+          <rect x="27" y="13" width="44" height="72" rx="11" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="32" y="21" width="34" height="54" rx="6" fill="url(#clayPastel)"/>
+          <rect x="43" y="16" width="12" height="2.5" rx="1.2" fill="#FFFFFF" fill-opacity="0.7"/>
+          <!-- Gear badge on screen -->
+          <circle cx="49" cy="48" r="12" fill="url(#clayIndigo)"/>
+          <circle cx="49" cy="48" r="5" fill="#FFFFFF"/>
+          <path d="M49 33v4M49 59v4M34 48h4M60 48h4M38 37l3 3M57 56l3 3M60 37l-3 3M41 56l-3 3" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- Floating 3D spheres -->
+        <circle cx="78" cy="28" r="5.5" fill="url(#clayIndigo)"/>
+        <circle cx="20" cy="64" r="4.5" fill="#9D96FF"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Friendly Robot Assistant + Speech Bubble -->
+    <symbol id="icon-3d-assistant" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Speech bubble -->
+        <rect x="60" y="14" width="28" height="20" rx="8" fill="url(#clayIndigo)"/>
+        <circle cx="68" cy="24" r="2.2" fill="#DDF95E"/>
+        <circle cx="74" cy="24" r="2.2" fill="#DDF95E"/>
+        <circle cx="80" cy="24" r="2.2" fill="#DDF95E"/>
+        <!-- Antenna -->
+        <line x1="44" y1="16" x2="44" y2="25" stroke="#4B3DF6" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="44" cy="14" r="4.5" fill="#4B3DF6"/>
+        <!-- Head -->
+        <rect x="24" y="24" width="40" height="28" rx="12" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect x="30" y="31" width="28" height="14" rx="7" fill="#17105E"/>
+        <circle cx="38" cy="38" r="3" fill="#DDF95E"/>
+        <circle cx="50" cy="38" r="3" fill="#DDF95E"/>
+        <!-- Torso -->
+        <rect x="26" y="54" width="36" height="30" rx="12" fill="url(#clayIndigo)"/>
+        <text x="44" y="75" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF">₹</text>
+      </g>
+    </symbol>
+
+    <!-- 3D: Security Shield + Checkmark -->
+    <symbol id="icon-3d-shield" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Extruded depth shield -->
+        <path d="M53 13L83 25v24c0 20-13 33-30 40-17-7-30-20-30-40V25l30-12z" fill="url(#clayDeep)"/>
+        <!-- Front shield -->
+        <path d="M50 11L80 23v24c0 20-13 33-30 40-17-7-30-20-30-40V23l30-12z" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M50 18L73 27v19c0 16-10 26-23 32-13-6-23-16-23-32V27l23-9z" fill="url(#clayPastel)"/>
+        <!-- Raised checkmark -->
+        <path d="M38 49l8.5 8.5 17-17.5" stroke="#4B3DF6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Expense Tracker (Receipt + ₹ Coin + Magnifier) -->
+    <symbol id="icon-3d-tracker" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <rect x="26" y="16" width="48" height="64" rx="10" fill="#2A208E"/>
+        <rect x="23" y="14" width="48" height="64" rx="10" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect x="33" y="27" width="28" height="5" rx="2.5" fill="#7D74FF"/>
+        <rect x="33" y="38" width="22" height="5" rx="2.5" fill="#A59EFF"/>
+        <rect x="33" y="49" width="26" height="5" rx="2.5" fill="#A59EFF"/>
+        <!-- 3D Rupee Coin -->
+        <circle cx="28" cy="70" r="15" fill="url(#clayDeep)"/>
+        <circle cx="26" cy="68" r="14" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <text x="26" y="74" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="16" fill="#DDF95E">₹</text>
+        <!-- 3D Magnifying glass -->
+        <line x1="72" y1="68" x2="84" y2="80" stroke="#1D156B" stroke-width="6.5" stroke-linecap="round"/>
+        <circle cx="65" cy="60" r="13" fill="#FFFFFF" fill-opacity="0.7" stroke="#4B3DF6" stroke-width="4.5"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: 24/7 Access Ring -->
+    <symbol id="icon-3d-247" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <circle cx="50" cy="50" r="32" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M50 18a32 32 0 1 1-27 15" fill="none" stroke="url(#clayIndigo)" stroke-width="9" stroke-linecap="round"/>
+        <polygon points="18,24 30,27 23,37" fill="#4B3DF6"/>
+        <text x="50" y="56" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="800" font-size="19" fill="#1D156B">24/7</text>
+      </g>
+    </symbol>
+
+    <!-- 3D: India Map with Location Pins (Nationality + 180+ Cities) -->
+    <symbol id="icon-3d-india" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Stylized 3D India Map base -->
+        <path d="M46 14l10 6-3 10 14 7 14-3 5 9-9 8-4 11-11 8-7 17-7 3-6-15-9-11 2-12-9-6 6-10 12-4 5-12 7-6z" fill="#2A208E" transform="translate(2,3)"/>
+        <path d="M46 14l10 6-3 10 14 7 14-3 5 9-9 8-4 11-11 8-7 17-7 3-6-15-9-11 2-12-9-6 6-10 12-4 5-12 7-6z" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- 3D Pins -->
+        <path d="M46 28a7 7 0 0 1 7 7c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 7-7z" fill="url(#clayIndigo)"/>
+        <circle cx="46" cy="35" r="2.5" fill="#DDF95E"/>
+        <path d="M62 42a6 6 0 0 1 6 6c0 4.5-6 9.5-6 9.5s-6-5-6-9.5a6 6 0 0 1 6-6z" fill="url(#clayDeep)"/>
+        <circle cx="62" cy="48" r="2.2" fill="#FFFFFF"/>
+        <path d="M48 56a6.5 6.5 0 0 1 6.5 6.5c0 4.8-6.5 10.5-6.5 10.5s-6.5-5.7-6.5-10.5A6.5 6.5 0 0 1 48 56z" fill="url(#clayIndigo)"/>
+        <circle cx="48" cy="62" r="2.3" fill="#DDF95E"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: People Cluster + Checkmark Badge (Age/Employment/Employer/3,00,000+) -->
+    <symbol id="icon-3d-people" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Back person -->
+        <circle cx="50" cy="24" r="9" fill="url(#clayPastel)"/>
+        <path d="M36 44c0-7 6-11 14-11s14 4 14 11" fill="#C7BFFF"/>
+        <!-- Left & Right figures -->
+        <circle cx="29" cy="40" r="8.5" fill="url(#clayIndigo)"/>
+        <path d="M16 64c0-7 5.5-11 13-11s13 4 13 11v4H16v-4z" fill="url(#clayDeep)"/>
+        <circle cx="71" cy="40" r="8.5" fill="url(#clayIndigo)"/>
+        <path d="M58 64c0-7 5.5-11 13-11s13 4 13 11v4H58v-4z" fill="url(#clayDeep)"/>
+        <!-- Center foreground figure -->
+        <circle cx="50" cy="46" r="10.5" fill="url(#clayPastel)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M33 76c0-9 7.5-14 17-14s17 5 17 14v5H33v-5z" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- Checkmark badge -->
+        <circle cx="70" cy="72" r="13" fill="url(#clayDeep)" stroke="#FFFFFF" stroke-width="2"/>
+        <path d="M64 72l4 4 8-8" stroke="#DDF95E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Wallet with Rupee Notes & Growth Arrow (Minimum Monthly Income) -->
+    <symbol id="icon-3d-wallet" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <!-- Upward arrow behind -->
+        <path d="M30 46l18-16 10 8 18-16" fill="none" stroke="#8B80FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="79,15 79,30 65,20" fill="#4B3DF6"/>
+        <!-- Rupee note peeking out -->
+        <rect x="26" y="34" width="42" height="24" rx="5" transform="rotate(-8 47 46)" fill="url(#clayPastel)" stroke="#4B3DF6" stroke-width="1.5"/>
+        <text x="45" y="48" font-family="Open Sans, sans-serif" font-weight="700" font-size="13" fill="#4B3DF6">₹</text>
+        <!-- 3D Wallet body -->
+        <rect x="22" y="45" width="54" height="36" rx="9" fill="url(#clayDeep)"/>
+        <rect x="20" y="43" width="54" height="36" rx="9" fill="url(#clayIndigo)" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect x="52" y="54" width="24" height="14" rx="7" fill="url(#clayPastel)"/>
+        <circle cx="60" cy="61" r="3" fill="#4B3DF6"/>
+      </g>
+    </symbol>
+
+    <!-- 3D: Glossy 5-Pointed Star (4.6/5 App Rating) -->
+    <symbol id="icon-3d-star" viewBox="0 0 100 100">
+      <g filter="url(#clayShadow)">
+        <path d="M52 15l10.5 22.5L87 40.5 69 57.5 73.5 82 52 70 30.5 82 35 57.5 17 40.5l24.5-3z" fill="url(#clayDeep)" stroke="url(#clayDeep)" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M50 13l10.5 22.5L85 38.5 67 55.5 71.5 80 50 68 28.5 80 33 55.5 15 38.5l24.5-3z" fill="url(#clayIndigo)" stroke="url(#clayIndigo)" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M50 19l7.5 16.5 17 2.2-12.5 12 3 17.3L50 58.5l-15 8.5 3-17.3-12.5-12 17-2.2z" fill="#FFFFFF" fill-opacity="0.22"/>
+      </g>
+    </symbol>
+
+    <!-- 2D Shared Icons for Explore Loans Amount & Salary -->
+    <symbol id="icon-2d-rupee" viewBox="0 0 24 24">
+      <path d="M7 4h10M7 9h10M7 14l7.5 7M7 14h3a4.5 4.5 0 0 0 0-10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-2d-wallet" viewBox="0 0 24 24">
+      <path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M16 13h5v4h-5a2 2 0 0 1 0-4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <!-- =========================================================
+       FIXED HEADER / NAVBAR (#main-nav)
+       ========================================================= -->
+  <header id="main-nav" class="main-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand-logo-link" aria-label="Kredza Home">
+        <img src="assets/kredza-logo-light.png" alt="Kredza" class="brand-logo-img" />
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-link slide-border-bottom nav-dropdown-trigger" aria-expanded="false">
+            Personal Loan
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#calculator">Eligibility Calculator</a>
+            <a href="#features">Features &amp; Benefits</a>
+            <a href="#eligibility">Eligibility Criteria</a>
+            <a href="#required-documents">Required Documents</a>
+            <a href="#interest-rate">Interest Rates &amp; Fees</a>
+          </div>
+        </div>
+
+        <a href="#credit-score" class="nav-link slide-border-bottom">Credit Score</a>
+        <a href="pricing.html" class="nav-link slide-border-bottom">Loan Expert</a>
+
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-link slide-border-bottom nav-dropdown-trigger" aria-expanded="false">
+            Products
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#explore-loans">Instant Personal Loan</a>
+            <a href="#explore-loans">Marriage Loan</a>
+            <a href="#explore-loans">Medical Loan</a>
+            <a href="#explore-loans">Travel Loan</a>
+            <a href="#explore-loans">Home Renovation Loan</a>
+            <a href="#explore-loans">Education Loan</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown-wrap">
+          <button type="button" class="nav-link slide-border-bottom nav-dropdown-trigger" aria-expanded="false">
+            Calculators
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="nav-dropdown-menu">
+            <a href="#calculator">Eligibility Calculator</a>
+            <a href="#calculator" data-open-modal="emi-modal">Personal Loan EMI Calculator</a>
+            <a href="#interest-rate">Interest Rate Breakdown</a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Desktop Right Utility Group -->
+      <div class="nav-utilities">
+        <div class="search-pill-wrap">
+          <div class="search-pill">
+            <input type="text" id="headerSearchInput" class="search-input" placeholder="What is Credit Score?" aria-label="Search Kredza topics" autocomplete="off" />
+            <button type="button" id="voiceSearchBtn" class="voice-btn" aria-label="Voice search" title="Quick topic suggestions">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button type="button" id="searchSubmitBtn" class="search-orb-btn" aria-label="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+          </div>
+          <div id="searchSuggestions" class="search-suggestions" hidden>
+            <button type="button" data-jump="#credit-score">What is Credit Score?</button>
+            <button type="button" data-jump="#calculator">How much loan am I eligible for?</button>
+            <button type="button" data-jump="#interest-rate">Personal loan interest rates &amp; fees</button>
+            <button type="button" data-jump="#required-documents">Documents required for instant KYC</button>
+            <button type="button" data-jump="#process">Get funds in 60 minutes</button>
+          </div>
+        </div>
+
+        <button type="button" class="header-cta-btn" data-open-modal="apply-modal">Check Eligibility</button>
+      </div>
+
+      <!-- Mobile / Tablet Utilities -->
+      <div class="mobile-nav-actions">
+        <button type="button" class="loan-in-60-button" data-open-modal="apply-modal" aria-label="Loan in 60 minutes">
+          <span class="loan-in-60-inner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+        </button>
+        <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" hidden>
+      <div class="mobile-drawer-inner">
+        <a href="#features" class="mobile-nav-link">Features &amp; Benefits</a>
+        <a href="#eligibility" class="mobile-nav-link">Eligibility Criteria</a>
+        <a href="#process" class="mobile-nav-link">3-Step Loan Process</a>
+        <a href="#calculator" class="mobile-nav-link">Eligibility Calculator</a>
+        <a href="#interest-rate" class="mobile-nav-link">Interest Rates &amp; Fees</a>
+        <a href="#explore-loans" class="mobile-nav-link">Explore Loans</a>
+        <a href="#blogs" class="mobile-nav-link">Blogs</a>
+        <a href="#faqs" class="mobile-nav-link">FAQs &amp; Reviews</a>
+        <a href="pricing.html" class="mobile-nav-link">Get Loan Expert</a>
+        <button type="button" class="header-cta-btn mobile-drawer-cta" data-open-modal="apply-modal">Check Bank Offers &rarr;</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         1. HERO SECTION
+         ========================================================= -->
+    <section class="hero-section">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+      <div class="hero-watermark" aria-hidden="true">kredza</div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title">
+          Compare Bank &amp; NBFC Loans up to <span>₹50 Lakhs</span>
+        </h1>
+        <p class="hero-subtitle">Trusted loan consultancy matching your profile with top RBI-licensed Banks &amp; NBFCs</p>
+
+        <ul class="hero-badges" aria-label="Key highlights">
+          <li class="hero-badge">
+            <span class="badge-check" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
+            </span>
+            Multiple Bank Offers
+          </li>
+          <li class="hero-badge">
+            <span class="badge-check" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
+            </span>
+            Profile-Matched Limits
+          </li>
+          <li class="hero-badge">
+            <span class="badge-check" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
+            </span>
+            Zero Hidden Markups
+          </li>
+          <li class="hero-badge">
+            <span class="badge-check" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>
+            </span>
+            Dedicated Loan Expert
+          </li>
+        </ul>
+
+        <button type="button" class="hero-cta-btn" data-open-modal="apply-modal">Apply Now</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. STICKY SECTION ANCHOR NAVIGATION BAR
+         ========================================================= -->
+    <nav class="sticky-section-nav" aria-label="Page sections">
+      <div class="sticky-nav-track hide-scrollbar">
+        <a href="#features" class="section-pill is-active" data-section-pill="features">Features &amp; Benefits</a>
+        <a href="#eligibility" class="section-pill" data-section-pill="eligibility">Eligibility</a>
+        <a href="#process" class="section-pill" data-section-pill="process">Loan Process</a>
+        <a href="#interest-rate" class="section-pill" data-section-pill="interest-rate">Interest rate</a>
+        <a href="#explore-loans" class="section-pill" data-section-pill="explore-loans">Explore Loans</a>
+        <a href="#blogs" class="section-pill" data-section-pill="blogs">Blogs</a>
+        <a href="#faqs" class="section-pill" data-section-pill="faqs">FAQs &amp; Reviews</a>
+      </div>
+    </nav>
+
+    <!-- =========================================================
+         3. PERSONAL LOAN CONVERSION CTA BANNER (#personal-loan-cta)
+         ========================================================= -->
+    <section id="personal-loan-cta" class="download-banner-section">
+      <div class="container">
+        <div class="download-banner loan-cta-banner">
+          <div class="download-left loan-cta-left">
+            <h2 class="loan-cta-title">Personal Loan Advisory up to <span>₹50 Lakhs</span></h2>
+            <p class="download-subtitle">Compare personalized offers from HDFC, ICICI, Axis, Tata Capital &amp; Bajaj Finserv with dedicated advisory support.</p>
+          </div>
+
+          <div class="loan-cta-right">
+            <div class="loan-cta-metrics" aria-label="Key consultancy highlights">
+              <div class="cta-metric">
+                <strong>7+ Partners</strong>
+                <span>Banks &amp; NBFCs</span>
+              </div>
+              <div class="cta-metric">
+                <strong>10.85% p.a.</strong>
+                <span>Partner Rates</span>
+              </div>
+              <div class="cta-metric">
+                <strong>100% Online</strong>
+                <span>Zero Collateral</span>
+              </div>
+            </div>
+
+            <div class="loan-cta-actions">
+              <button type="button" class="loan-cta-primary" data-open-modal="apply-modal">
+                Compare Offers <span aria-hidden="true">&rarr;</span>
+              </button>
+              <a href="pricing.html" class="loan-cta-secondary">
+                Get Loan Expert
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SEO / BRAND INTRO EDITORIAL BLOCK (#intro)
+         ========================================================= -->
+    <section id="intro" class="intro-section">
+      <div class="container">
+        <h2 class="intro-h2">
+          Personal Loan Consultancy: Compare Top <span>Banks &amp; NBFCs</span>
+        </h2>
+        <h3 class="intro-h3">Profile-Matched Credit Advisory Across India</h3>
+        <div class="intro-copy">
+          <p>
+            Applying blindly to multiple banks hurts your CIBIL score and wastes weeks on mismatched policies. Kredza is an independent loan consultancy &amp; matchmaking platform that evaluates your monthly income, employment type, salary transfer mode, and city PIN code to surface exact eligibility estimates across leading RBI-licensed Banks and NBFCs.
+          </p>
+          <p>
+            Compare side-by-side limits and benchmark rates starting from 10.85% p.a. across HDFC Bank, ICICI Bank, Axis Bank, Tata Capital, Bajaj Finserv, KreditBee, and Branch — with zero hard bureau pulls during initial comparison. Kredza does not lend directly; all loans are sanctioned and disbursed exclusively by RBI-registered partner lenders.
+          </p>
+          <p>
+            Want end-to-end documentation review, lender selection strategy, and priority file submission? Explore our optional <a href="pricing.html" class="inline-brand-link">Get Loan Expert</a> service or <a href="#eligibility" class="inline-brand-link">check lender eligibility criteria</a> first.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. APPLY ONLINE IN 3 EASY STEPS + VIDEO (#process)
+         ========================================================= -->
+    <section id="process" class="process-section section-pad">
+      <div class="container">
+        <h2 class="section-heading">
+          Compare &amp; Apply in <span>3 Easy Steps</span>
+        </h2>
+
+        <div class="process-grid">
+          <!-- Left: Interactive Video / Walkthrough Player -->
+          <div class="process-video-card" id="processVideoCard">
+            <div class="video-stage" id="videoStage">
+              <div class="video-bg-grid" aria-hidden="true"></div>
+              <div class="video-badge-top">
+                <span class="live-dot"></span> Kredza Consultancy Walkthrough
+              </div>
+              <div class="video-visual-center">
+                <div class="video-step-preview" id="videoStepPreview">
+                  <div class="vsp-chip">STEP <span id="vspNum">1</span> OF 3</div>
+                  <h3 id="vspTitle">Complete Your Profile in 60 Seconds</h3>
+                  <p id="vspDesc">Enter your mobile number, city PIN, PAN, and income details so our criteria engine matches the right Banks &amp; NBFCs.</p>
+                </div>
+                <button type="button" class="video-play-btn" id="videoPlayBtn" aria-label="Play walkthrough preview">
+                  <svg id="playIconSvg" width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+              </div>
+              <div class="video-controls-bar">
+                <div class="video-step-pills">
+                  <button type="button" class="v-step-pill is-active" data-vstep="0">1. Profile</button>
+                  <button type="button" class="v-step-pill" data-vstep="1">2. Bank Match</button>
+                  <button type="button" class="v-step-pill" data-vstep="2">3. Loan Expert</button>
+                </div>
+                <span class="video-duration" id="videoDuration">0:45</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 3 Vertical Step Cards (2D Line-Art Icons matching Finnable) -->
+          <ol class="steps-list">
+            <li class="step-card" data-step-card="0">
+              <span class="step-pill-badge">STEP 1</span>
+              <div class="step-card-inner">
+                <div class="step-icon-circle" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <div class="step-text">
+                  <h3>Share Profile &amp; Income</h3>
+                  <p>Verify mobile OTP, PIN location, PAN details, and monthly income or employer info.</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-card" data-step-card="1">
+              <span class="step-pill-badge">STEP 2</span>
+              <div class="step-card-inner">
+                <div class="step-icon-circle" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1.5 3h-3L9 3z"/><path d="M6.5 11.5C6.5 8 9 6 12 6s5.5 2 5.5 5.5c0 4.5 2 6.5 2 8.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2c0-2 2-4 2-8.5z"/><path d="M9.5 11.5h5M9.5 14h5M9.5 16.5l4 3.5M9.5 16.5h2a2.2 2.2 0 0 0 0-5"/></svg>
+                </div>
+                <div class="step-text">
+                  <h3>View Matched Bank &amp; NBFC Offers</h3>
+                  <p>See real policy-based loan limits &amp; ROI ranges from HDFC, ICICI, Axis, Tata Capital &amp; more.</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="step-card" data-step-card="2">
+              <span class="step-pill-badge">STEP 3</span>
+              <div class="step-card-inner">
+                <div class="step-icon-circle" aria-hidden="true">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3-3 3 3"/></svg>
+                </div>
+                <div class="step-text">
+                  <h3>Connect with a Loan Expert</h3>
+                  <p>Get 1-on-1 document audit, lender file positioning, and fast sanction follow-up.</p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. ELIGIBILITY CALCULATOR (#calculator)
+         ========================================================= -->
+    <section id="calculator" class="calculator-section section-pad">
+      <div class="container">
+        <h2 class="section-heading">
+          Eligibility <span>Calculator</span>
+        </h2>
+
+        <div class="calc-grid">
+          <!-- Left: 3 Interactive Sliders + Checkbox -->
+          <div class="calc-controls">
+            <!-- Slider 1: Net monthly Income -->
+            <div class="slider-group">
+              <div class="slider-main-row">
+                <div class="slider-col">
+                  <label for="incomeSlider" class="slider-label">Net monthly Income</label>
+                  <div class="range-wrap">
+                    <input type="range" id="incomeSlider" class="kredza-range" min="10000" max="500000" step="5000" value="45000" />
+                  </div>
+                  <div class="slider-ticks">
+                    <span>₹10,000</span>
+                    <span>₹20,000</span>
+                    <span>₹80,000</span>
+                    <span>₹1,00,000</span>
+                    <span>₹3,00,000</span>
+                    <span>₹5,00,000</span>
+                  </div>
+                </div>
+                <output id="incomeOutput" class="calc-output-pill" for="incomeSlider">₹45,000</output>
+              </div>
+            </div>
+
+            <!-- Slider 2: Credit Score -->
+            <div class="slider-group" id="creditSliderGroup">
+              <div class="slider-main-row">
+                <div class="slider-col">
+                  <label for="scoreSlider" class="slider-label">Credit Score</label>
+                  <div class="range-wrap">
+                    <input type="range" id="scoreSlider" class="kredza-range" min="600" max="900" step="5" value="780" />
+                  </div>
+                  <div class="slider-ticks">
+                    <span>600</span>
+                    <span>650</span>
+                    <span>700</span>
+                    <span>750</span>
+                    <span>800</span>
+                    <span>850</span>
+                    <span>900</span>
+                  </div>
+                </div>
+                <output id="scoreOutput" class="calc-output-pill" for="scoreSlider">780</output>
+              </div>
+            </div>
+
+            <!-- Slider 3: Current Monthly EMI -->
+            <div class="slider-group">
+              <div class="slider-main-row">
+                <div class="slider-col">
+                  <label for="emiSlider" class="slider-label">Current Monthly EMI (if any)</label>
+                  <div class="range-wrap">
+                    <input type="range" id="emiSlider" class="kredza-range" min="0" max="50000" step="500" value="4000" />
+                  </div>
+                  <div class="slider-ticks">
+                    <span>₹0</span>
+                    <span>₹1,000</span>
+                    <span>₹5,000</span>
+                    <span>₹10,000</span>
+                    <span>₹30,000</span>
+                    <span>₹50,000</span>
+                  </div>
+                </div>
+                <output id="emiOutput" class="calc-output-pill" for="emiSlider">₹4,000</output>
+              </div>
+            </div>
+
+            <!-- No Credit Score Checkbox -->
+            <label class="no-score-check">
+              <input type="checkbox" id="noCreditCheck" />
+              <span class="custom-checkbox" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span>I don't have any credit score.</span>
+            </label>
+          </div>
+
+          <!-- Right: Split Result Card -->
+          <div class="calc-result-card">
+            <div class="calc-result-top">
+              <span class="est-pill">Estimated eligibility</span>
+              <div class="calc-divider"></div>
+              <div class="tenure-row">
+                <span class="tenure-label">Tenure</span>
+                <div class="tenure-select-wrap">
+                  <select id="tenureSelect" class="tenure-select" aria-label="Select loan tenure">
+                    <option value="12">12 months</option>
+                    <option value="24" selected>24 months</option>
+                    <option value="36">36 months</option>
+                    <option value="48">48 months</option>
+                    <option value="60">60 months</option>
+                  </select>
+                </div>
+              </div>
+              <div class="tenure-row emi-preview-row">
+                <span class="tenure-label">Est. Monthly EMI</span>
+                <span class="tenure-val" id="estMonthlyEmi">₹35,015/mo</span>
+              </div>
+            </div>
+
+            <div class="calc-result-bottom">
+              <div class="result-amount-col">
+                <span class="upto-label">up to</span>
+                <strong class="eligible-amount" id="eligibleAmount">₹6,75,000</strong>
+              </div>
+              <button type="button" class="calc-apply-btn" data-open-modal="apply-modal">
+                Apply Now <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. CHECK YOUR CREDIT SCORE CTA BANNER (#credit-score)
+         ========================================================= -->
+    <section id="credit-score" class="credit-banner-section">
+      <div class="container">
+        <div class="credit-banner">
+          <!-- Overlapping User-Provided 3D Credit Score Gauge PNG -->
+          <div class="gauge-3d-wrap" aria-hidden="true">
+            <img src="assets/credit-score-gauge-3d.png" alt="750 Credit Score Gauge" class="gauge-img" loading="lazy" decoding="async" />
+          </div>
+
+          <div class="credit-banner-text">
+            <h2>Planning a Loan? Check Your Credit Score First.</h2>
+            <p>Understand your credit health and make a more informed borrowing decision.</p>
+          </div>
+
+          <button type="button" class="credit-banner-btn" data-open-modal="score-modal">
+            Check Your Score <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. KREDZA FEATURES AND BENEFITS (#features)
+         ========================================================= -->
+    <section id="features" class="features-section section-pad">
+      <div class="container">
+        <h2 class="section-heading">
+          Kredza <span>Features and Benefits</span>
+        </h2>
+
+        <!-- 3D Glossy Icons matching Finnable Features -->
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-cards"/></svg>
+            </div>
+            <div>
+              <h3>Multi-Lender Comparison</h3>
+              <p>Compare tailored loan limits up to ₹50 Lakhs across top Banks &amp; NBFCs in one place.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-checklist"/></svg>
+            </div>
+            <div>
+              <h3>Smart File Preparation</h3>
+              <p>Prevent rejections with expert pre-screening of your PAN, income proofs &amp; banking ratio.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-stopwatch"/></svg>
+            </div>
+            <div>
+              <h3>Faster Bank Turnaround</h3>
+              <p>Priority digital submission to matched lenders helps speed up sanction &amp; disbursal.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-phone"/></svg>
+            </div>
+            <div>
+              <h3>Zero-Impact Pre-Check</h3>
+              <p>Check your bank-by-bank criteria match first without triggering reckless CIBIL hard pulls.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-assistant"/></svg>
+            </div>
+            <div>
+              <h3>Dedicated Loan Expert</h3>
+              <p>1-on-1 human advisor for rate negotiation &amp; document assistance — <a href="pricing.html" class="inline-brand-link">View Plan</a>.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-shield"/></svg>
+            </div>
+            <div>
+              <h3>Secure Platform</h3>
+              <p>256-bit bank-grade encryption and ISO 27001 compliant data protection at every step.</p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-tracker"/></svg>
+            </div>
+            <div>
+              <h3>Expense Tracker</h3>
+              <p>Transparent reducing balance interest calculation with real-time EMI tracking. <a href="#interest-rate" class="inline-brand-link">View rates</a></p>
+            </div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-247"/></svg>
+            </div>
+            <div>
+              <h3>24/7 Loan Access</h3>
+              <p>Apply anytime, anywhere—even on weekends and holidays—100% online from any device.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         9. PERSONAL LOAN ELIGIBILITY CRITERIA (#eligibility)
+         ========================================================= -->
+    <section id="eligibility" class="eligibility-section section-pad">
+      <div class="container eligibility-container">
+        <h2 class="section-heading">
+          Personal Loan <span>Eligibility Criteria</span>
+        </h2>
+
+        <!-- 3D Glossy Icons matching Finnable Eligibility -->
+        <div class="eligibility-grid">
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-india"/></svg>
+              </div>
+              <div>
+                <h3>Nationality</h3>
+                <p>Indian citizen or resident of India</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-people"/></svg>
+              </div>
+              <div>
+                <h3>Age</h3>
+                <p>21 to 55 years</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-people"/></svg>
+              </div>
+              <div>
+                <h3>Employment Type</h3>
+                <p>Salaried, Business Owner &amp; Self-Employed</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-people"/></svg>
+              </div>
+              <div>
+                <h3>Salary / Banking Mode</h3>
+                <p>Bank Transfer preferred; Cash &amp; Self-Employed via NBFCs</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-wallet"/></svg>
+              </div>
+              <div>
+                <h3>Minimum Monthly Income</h3>
+                <p>₹12,000+ (NBFCs) | ₹25,000+ (Top Banks)</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="double-frame-card">
+            <div class="double-frame-inner">
+              <div class="elig-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="56" height="56"><use href="#icon-3d-stopwatch"/></svg>
+              </div>
+              <div>
+                <h3>Credit Score (CIBIL)</h3>
+                <p>650+ preferred; new-to-credit may be evaluated</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         10. REQUIRED DOCUMENTS (#required-documents)
+         ========================================================= -->
+    <section id="required-documents" class="docs-section section-pad">
+      <div class="container docs-container">
+        <h2 class="section-heading">
+          Required <span>Documents</span>
+        </h2>
+
+        <!-- 3D Glossy Checklist Document Icons matching Finnable -->
+        <div class="docs-grid">
+          <article class="doc-card">
+            <div class="doc-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-checklist"/></svg>
+            </div>
+            <h3>PAN Card</h3>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-checklist"/></svg>
+            </div>
+            <h3>Last 3 Months’ Bank Statements</h3>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-checklist"/></svg>
+            </div>
+            <h3>Aadhaar Card (as ID proof)</h3>
+          </article>
+
+          <article class="doc-card">
+            <div class="doc-icon-circle" aria-hidden="true">
+              <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-checklist"/></svg>
+            </div>
+            <h3>Last 3 Months’ Salary Slips</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         11. TRUSTED BY LAKHS OF BORROWERS (#trusted)
+         ========================================================= -->
+    <section id="trusted" class="trusted-section section-pad">
+      <div class="container trusted-container">
+        <h2 class="section-heading">
+          Trusted by <span>Lakhs of Borrowers</span>
+        </h2>
+
+        <!-- 3D Glossy Metric Icons matching Finnable -->
+        <div class="trusted-grid">
+          <article class="trusted-outer-card">
+            <div class="trusted-inner-card">
+              <div class="trusted-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-people"/></svg>
+              </div>
+              <strong class="trusted-stat">3,00,000+</strong>
+              <p>Happy Borrowers</p>
+            </div>
+          </article>
+
+          <article class="trusted-outer-card">
+            <div class="trusted-inner-card">
+              <div class="trusted-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-star"/></svg>
+              </div>
+              <strong class="trusted-stat">4.6/5</strong>
+              <p>Customer Rating</p>
+            </div>
+          </article>
+
+          <article class="trusted-outer-card">
+            <div class="trusted-inner-card">
+              <div class="trusted-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-india"/></svg>
+              </div>
+              <strong class="trusted-stat">180+</strong>
+              <p>Cities Across India</p>
+            </div>
+          </article>
+
+          <article class="trusted-outer-card">
+            <div class="trusted-inner-card">
+              <div class="trusted-icon-circle" aria-hidden="true">
+                <svg class="icon-3d" width="58" height="58"><use href="#icon-3d-stopwatch"/></svg>
+              </div>
+              <strong class="trusted-stat">10 seconds</strong>
+              <p>Response Time</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         12. PERSONAL LOAN PROCESSING FEE & RATES (#interest-rate)
+         ========================================================= -->
+    <section id="interest-rate" class="rates-section section-pad">
+      <div class="container">
+        <h2 class="section-heading">
+          Partner Bank &amp; NBFC <span>Rates &amp; Criteria</span>
+        </h2>
+
+        <div class="rates-showcase">
+          <div class="rates-card">
+            <dl class="rates-dl">
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                </div>
+                <div>
+                  <dt>Partner Interest Rate</dt>
+                  <dd>10.85% to 28% p.a.</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <dt>Loan Tenure</dt>
+                  <dd>12 to 60 months</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </div>
+                <div>
+                  <dt>Partner Sanction Speed</dt>
+                  <dd>2 to 48 hours</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <div>
+                  <dt>Employment Type</dt>
+                  <dd>Salaried &amp; Self-Employed</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
+                </div>
+                <div>
+                  <dt>Minimum Monthly Income</dt>
+                  <dd>₹12,000+ (NBFCs) | ₹25,000+ (Banks)</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a4.5 4.5 0 0 0 0-9"/></svg>
+                </div>
+                <div>
+                  <dt>Age Eligibility</dt>
+                  <dd>21 to 58 years</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.66 3.13 3 7 3s7-1.34 7-3V6"/><path d="M5 10v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"/><path d="M5 14v4c0 1.66 3.13 3 7 3s7-1.34 7-3v-4"/></svg>
+                </div>
+                <div>
+                  <dt>Partner Processing Fee</dt>
+                  <dd>0.99% – 3.5% + GST (<a href="pricing.html" class="inline-brand-link">Expert Plan</a>)</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <div>
+                  <dt>Collateral</dt>
+                  <dd>Not Required</dd>
+                </div>
+              </div>
+
+              <div class="rate-cell">
+                <div class="rate-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <dt>Availability</dt>
+                  <dd>Across India</dd>
+                </div>
+              </div>
+            </dl>
+
+            <div class="rates-footnote">
+              <span class="rates-info-dot" aria-hidden="true">i</span>
+              <span><strong>Consultancy Disclosure:</strong> Kredza is a loan consultancy &amp; matchmaking platform, not a direct lender. Final sanction, ROI &amp; disbursal are governed by your chosen Bank/NBFC (<a href="disclaimer.html" class="inline-brand-link">Read Disclaimer</a>).</span>
+            </div>
+          </div>
+
+          <!-- Right 2D Flat Layered Illustration (Matched to Finnable) -->
+          <div class="rates-illustration" aria-hidden="true">
+            <svg viewBox="0 0 260 290" xmlns="http://www.w3.org/2000/svg">
+              <g transform="rotate(-7 125 145)">
+                <rect x="24" y="26" width="186" height="232" rx="14" fill="#FFFFFF" stroke="#4B3DF6" stroke-width="3.2"/>
+                <text x="117" y="64" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="18" fill="#162340">Personal Loan</text>
+                <rect x="48" y="88" width="108" height="10" rx="5" fill="#DFDDF0"/>
+                <rect x="48" y="110" width="84" height="10" rx="5" fill="#DFDDF0"/>
+                <rect x="48" y="132" width="118" height="10" rx="5" fill="#DFDDF0"/>
+                <rect x="48" y="154" width="76" height="10" rx="5" fill="#DFDDF0"/>
+                <rect x="48" y="176" width="96" height="10" rx="5" fill="#DFDDF0"/>
+              </g>
+              <!-- 2D Flat % Coin -->
+              <circle cx="194" cy="144" r="32" fill="#E5E4F0" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="194" cy="144" r="24" fill="none" stroke="#CFCDE0" stroke-width="2"/>
+              <text x="194" y="155" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="30" fill="#162340">%</text>
+              <!-- 2D Flat ₹ Coin -->
+              <circle cx="198" cy="212" r="42" fill="#4B3DF6" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="198" cy="212" r="33" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="2"/>
+              <text x="198" y="227" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="700" font-size="40" fill="#FFFFFF">₹</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         13. EXPLORE LOANS CATEGORY (#explore-loans) — 2D Line-Art Icons
+         ========================================================= -->
+    <section id="explore-loans" class="explore-section section-pad">
+      <div class="container explore-container">
+        <h2 class="section-heading">
+          Explore <span>Loans Category</span>
+        </h2>
+
+        <!-- Sub-section 1: Loans by City (2D Indian Landmark Line-Art) -->
+        <div class="explore-group">
+          <div class="explore-header">
+            <div>
+              <h3>Loans by City</h3>
+              <p>Quick personal loans tailored across major Indian cities</p>
+            </div>
+            <button type="button" class="view-all-link" data-open-modal="apply-modal">View All &rarr;</button>
+          </div>
+          <div class="explore-row hide-scrollbar">
+            <button type="button" class="explore-city-card" data-explore-label="Personal Loan in Mumbai">
+              <!-- Gateway of India 2D -->
+              <svg class="city-landmark-svg" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 64h64M14 64V30h12v34M54 64V30h12v34M26 36h28M26 24h28"/>
+                <path d="M31 64V48a9 9 0 0 1 18 0v16"/>
+                <path d="M18 30v-6l2-3 2 3v6M58 30v-6l2-3 2 3v6M34 24v-6a6 6 0 0 1 12 0v6"/>
+                <rect x="29" y="16" width="22" height="8" rx="1"/>
+                <circle cx="40" cy="11" r="2.5"/>
+              </svg>
+              <span>Mumbai</span>
+            </button>
+
+            <button type="button" class="explore-city-card" data-explore-label="Personal Loan in Chennai">
+              <!-- Temple Gopuram 2D -->
+              <svg class="city-landmark-svg" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 64h56M18 64l4-10h36l4 10M23 54l3-10h28l3 10M27 44l3-10h20l3 10M31 34l3-10h12l3 10M35 24l5-10 5 10"/>
+                <path d="M34 64V50h12v14"/>
+                <line x1="28" y1="59" x2="28" y2="59"/><line x1="52" y1="59" x2="52" y2="59"/>
+                <line x1="33" y1="49" x2="33" y2="49"/><line x1="47" y1="49" x2="47" y2="49"/>
+                <line x1="40" y1="10" x2="40" y2="14"/>
+              </svg>
+              <span>Chennai</span>
+            </button>
+
+            <button type="button" class="explore-city-card" data-explore-label="Personal Loan in Bengaluru">
+              <!-- Vidhana Soudha 2D -->
+              <svg class="city-landmark-svg" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 64h64M12 64V38h56v26M12 44h56M18 38v-8h44v8"/>
+                <path d="M31 30v-6a9 9 0 0 1 18 0v6M40 15v-5"/>
+                <path d="M21 30v-4a3 3 0 0 1 6 0v4M53 30v-4a3 3 0 0 1 6 0v4"/>
+                <path d="M20 64V50h6v14M30 64V50h6v14M44 64V50h6v14M54 64V50h6v14"/>
+              </svg>
+              <span>Bengaluru</span>
+            </button>
+
+            <button type="button" class="explore-city-card" data-explore-label="Personal Loan in Hyderabad">
+              <!-- Charminar 2D -->
+              <svg class="city-landmark-svg" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 64h60M18 64V22h7v42M55 64V22h7v42"/>
+                <path d="M17 22l4.5-9 4.5 9M54 22l4.5-9 4.5 9"/>
+                <path d="M25 34h30M25 44h30M29 44v-5a3 3 0 0 1 6 0v5M37 44v-5a3 3 0 0 1 6 0v5M45 44v-5a3 3 0 0 1 6 0v5"/>
+                <path d="M31 64V51a9 9 0 0 1 18 0v13"/>
+              </svg>
+              <span>Hyderabad</span>
+            </button>
+
+            <button type="button" class="explore-city-card" data-explore-label="Personal Loan in Delhi">
+              <!-- India Gate 2D -->
+              <svg class="city-landmark-svg" viewBox="0 0 80 72" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 64h56M18 64V26h44v38M16 26h48M20 20h40M24 14h32M20 26v-6M60 26v-6M24 20v-6M56 20v-6"/>
+                <path d="M31 64V44a9 9 0 0 1 18 0v20"/>
+                <path d="M22 36h6v10h-6zM52 36h6v10h-6z"/>
+              </svg>
+              <span>Delhi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-section 2: Loans by Amount (2D ₹ Icon in Circle) -->
+        <div class="explore-group">
+          <div class="explore-header">
+            <div>
+              <h3>Loans by Amount</h3>
+              <p>Explore loan options based on your amount.</p>
+            </div>
+            <button type="button" class="view-all-link" data-open-modal="apply-modal">View All &rarr;</button>
+          </div>
+          <div class="explore-row hide-scrollbar">
+            <button type="button" class="explore-rect-card" data-explore-label="₹50,000 Personal Loan">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-rupee"/></svg></span>
+              <strong>₹50,000</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="₹80,000 Personal Loan">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-rupee"/></svg></span>
+              <strong>₹80,000</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="₹100,000 Personal Loan">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-rupee"/></svg></span>
+              <strong>₹100,000</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="₹200,000 Personal Loan">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-rupee"/></svg></span>
+              <strong>₹200,000</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="₹500,000 Personal Loan">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-rupee"/></svg></span>
+              <strong>₹500,000</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-section 3: Loans by Salary (2D Wallet Icon in Circle) -->
+        <div class="explore-group">
+          <div class="explore-header">
+            <div>
+              <h3>Loans by Salary</h3>
+              <p>Find loan options tailored to your salary</p>
+            </div>
+            <button type="button" class="view-all-link" data-open-modal="apply-modal">View All &rarr;</button>
+          </div>
+          <div class="explore-row hide-scrollbar">
+            <button type="button" class="explore-rect-card" data-explore-label="Loan for ₹15,000+ Salary">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-wallet"/></svg></span>
+              <strong>₹15,000+</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="Loan for ₹25,000+ Salary">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-wallet"/></svg></span>
+              <strong>₹25,000+</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="Loan for ₹40,000+ Salary">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-wallet"/></svg></span>
+              <strong>₹40,000+</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="Loan for ₹60,000+ Salary">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-wallet"/></svg></span>
+              <strong>₹60,000+</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-rect-card" data-explore-label="Loan for ₹80,000+ Salary">
+              <span class="rect-icon"><svg width="22" height="22"><use href="#icon-2d-wallet"/></svg></span>
+              <strong>₹80,000+</strong>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-section 4: Loans by Requirement (2D Rings, Plane, Heart-ECG, Home-Heart, Grad Cap) -->
+        <div class="explore-group">
+          <div class="explore-header">
+            <div>
+              <h3>Loans by Requirement</h3>
+              <p>Flexible personal loans for every milestone and emergency</p>
+            </div>
+          </div>
+          <div class="explore-row hide-scrollbar">
+            <button type="button" class="explore-req-card" data-explore-label="Wedding Personal Loan">
+              <span class="rect-icon">
+                <!-- Interlocking Wedding Rings 2D -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="14" r="5"/><circle cx="14.5" cy="14" r="5"/><path d="M12 4l2.5 2.5L12 9 9.5 6.5 12 4z"/></svg>
+              </span>
+              <strong>Wedding</strong>
+              <small>Celebrate stress-free</small>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-req-card" data-explore-label="Travel Personal Loan">
+              <span class="rect-icon">
+                <!-- Airplane 2D -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+              </span>
+              <strong>Travel</strong>
+              <small>Fund dream trips</small>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-req-card" data-explore-label="Medical Emergency Loan">
+              <span class="rect-icon">
+                <!-- Heart with ECG Pulse 2D -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6L12 20l-7.5-7.4a5 5 0 0 1 7.5-6.6 5 5 0 0 1 7.5 6.6z"/><path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17"/></svg>
+              </span>
+              <strong>Medical</strong>
+              <small>Urgent care support</small>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-req-card" data-explore-label="Home Renovation Loan">
+              <span class="rect-icon">
+                <!-- House with Heart 2D -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10z"/><path d="M12 17.5s-3.5-2.2-3.5-4.3a2 2 0 0 1 3.5-1.3 2 2 0 0 1 3.5 1.3c0 2.1-3.5 4.3-3.5 4.3z"/></svg>
+              </span>
+              <strong>Home</strong>
+              <small>Upgrade your space</small>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+            <button type="button" class="explore-req-card" data-explore-label="Education Personal Loan">
+              <span class="rect-icon">
+                <!-- Graduation Cap 2D -->
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </span>
+              <strong>Education</strong>
+              <small>Upskill &amp; courses</small>
+              <span class="explore-mini-link">Explore &rarr;</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         14. TESTIMONIALS (#testimonials)
+         ========================================================= -->
+    <section id="testimonials" class="testimonials-section">
+      <div class="testimonial-right-pill" aria-hidden="true"></div>
+      <div class="testimonial-left-glow" aria-hidden="true"></div>
+
+      <div class="container testimonial-grid">
+        <div class="testimonial-intro">
+          <span class="eyebrow-tag">TESTIMONIAL</span>
+          <h2 class="testimonial-h2">Real people.<br />Real experiences.</h2>
+          <button type="button" class="view-all-link testimonial-view-all" data-open-modal="reviews-modal">View All &rarr;</button>
+
+          <div class="testimonial-arrows">
+            <button type="button" class="circle-nav-btn" id="testPrev" aria-label="Previous testimonial">&larr;</button>
+            <button type="button" class="circle-nav-btn" id="testNext" aria-label="Next testimonial">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="testimonial-carousel-viewport">
+          <div class="testimonial-track" id="testimonialTrack">
+            <article class="testimonial-card">
+              <header class="t-card-head">
+                <strong>ROHAN DESHMUKH</strong>
+                <span>Pune</span>
+              </header>
+              <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="t-quote">
+                “I needed ₹2.5 Lakhs urgently for a family hospital bill. Kredza verified my KYC digitally and credited the amount within 45 minutes. Truly lifesaving.”
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <header class="t-card-head">
+                <strong>ANANYA NAIR</strong>
+                <span>Bengaluru</span>
+              </header>
+              <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="t-quote">
+                “No endless bank visits or hidden charges. The eligibility calculator gave me the exact figure upfront and my EMI plan fit my salary comfortably.”
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <header class="t-card-head">
+                <strong>KARTHIK SUBRAMANIAN</strong>
+                <span>Chennai</span>
+              </header>
+              <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="t-quote">
+                “Smooth online interface and super helpful customer support. Whenever I had a question about my repayment schedule, the team responded in seconds.”
+              </p>
+            </article>
+
+            <article class="testimonial-card">
+              <header class="t-card-head">
+                <strong>PRIYA SHARMA</strong>
+                <span>Delhi NCR</span>
+              </header>
+              <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <p class="t-quote">
+                “Used Kredza for my home renovation loan. Zero collateral, simple 3-month salary slip upload, and transparent processing fee.”
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         16. READ OUR BLOGS (#blogs)
+         ========================================================= -->
+    <section id="blogs" class="blogs-section section-pad">
+      <div class="container">
+        <h2 class="section-heading">
+          Read Our <span>Blogs</span>
+        </h2>
+
+        <div class="blogs-toolbar">
+          <div class="blog-tabs hide-scrollbar" role="tablist" aria-label="Blog categories">
+            <button type="button" class="blog-tab is-active" data-blog-cat="All">All</button>
+            <button type="button" class="blog-tab" data-blog-cat="Loans">Loans</button>
+            <button type="button" class="blog-tab" data-blog-cat="CIBIL">CIBIL</button>
+            <button type="button" class="blog-tab" data-blog-cat="Marriage">Marriage</button>
+            <button type="button" class="blog-tab" data-blog-cat="Finances">Finances</button>
+            <button type="button" class="blog-tab" data-blog-cat="PF">PF</button>
+            <button type="button" class="blog-tab" data-blog-cat="Salary">Salary</button>
+            <button type="button" class="blog-tab" data-blog-cat="Insurance">Insurance</button>
+            <button type="button" class="blog-tab" data-blog-cat="Tax">Tax</button>
+            <button type="button" class="blog-tab" data-blog-cat="Personal loan">Personal loan</button>
+          </div>
+          <button type="button" class="view-all-link" id="blogsViewAll">View All &rarr;</button>
+        </div>
+
+        <div class="blogs-viewport">
+          <div class="blogs-grid" id="blogsGrid">
+            <!-- Rendered dynamically by app.js for smooth category filtering & carousel -->
+          </div>
+        </div>
+
+        <div class="carousel-controls" id="blogsControls">
+          <button type="button" class="carousel-arrow-btn" id="blogsPrev" aria-label="Previous blogs">&larr;</button>
+          <div class="carousel-dots" id="blogsDots"></div>
+          <button type="button" class="carousel-arrow-btn" id="blogsNext" aria-label="Next blogs">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         17. FAQS ACCORDION (#faqs)
+         ========================================================= -->
+    <section id="faqs" class="faqs-section">
+      <div class="container faqs-grid">
+        <div class="faqs-left">
+          <h2 class="faqs-heading">FAQs</h2>
+          <p class="faqs-subtitle">Questions about Kredza Loan Consultancy, Bank/NBFC matching, or our Loan Expert service? Find clear answers below.</p>
+          <button type="button" class="view-all-link" id="expandAllFaqs">View All &rarr;</button>
+        </div>
+
+        <div class="faqs-list" id="faqsList">
+          <article class="faq-item is-open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span>Is Kredza a direct lender or a loan consultancy platform?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="faq-panel">
+              <p>Kredza is a loan consultancy and credit-matchmaking platform, not a bank or NBFC. We evaluate your profile against real Bank &amp; NBFC criteria (such as HDFC Bank, ICICI Bank, Axis Bank, Tata Capital, Bajaj Finserv, KreditBee, and Branch) so you apply only where your approval odds are strongest.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How does Kredza's Dedicated Loan Expert service help?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>Our optional Get Loan Expert plan pairs you with a dedicated advisor for 1-on-1 profile review, bank/NBFC selection strategy, CIBIL/FOIR ratio positioning, document checklist preparation, and application tracking through sanction. See full plan details on our <a href="pricing.html" class="inline-brand-link">Pricing Page</a> and <a href="refund-policy.html" class="inline-brand-link">Cancellation &amp; Refund Policy</a>.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Does checking eligibility on Kredza impact my CIBIL score?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>No. Our multi-bank criteria matching calculates your estimated limit using your income, employment type, transfer mode, and location without triggering unnecessary hard bureau enquiries.</p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What if I am self-employed or receive cash salary?</span>
+              <span class="faq-toggle-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <p>While top private banks require salaried bank transfers of ₹25,000+, several NBFC partners on our panel such as Tata Capital, Bajaj Finserv, KreditBee, and Branch evaluate self-employed applicants and smaller ticket sizes based on bank statement and credit signals.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         18. PEOPLE ALSO SEARCH FOR (PRE-FOOTER BAND)
+         ========================================================= -->
+    <section class="seo-pills-section">
+      <div class="container seo-pills-container">
+        <h2 class="seo-pills-heading">People also search for</h2>
+        <div class="seo-pills-wrap">
+          <a href="#calculator" class="seo-pill-link">Personal Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Marriage Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Vehicle Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Travel Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Shopping Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Medical Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Home Renovation Loan</a>
+          <a href="#explore-loans" class="seo-pill-link">Education Loan</a>
+          <a href="#calculator" class="seo-pill-link">EMI Calculator</a>
+          <a href="#calculator" class="seo-pill-link" data-open-modal="emi-modal">Personal loan EMI Calculator</a>
+          <a href="#interest-rate" class="seo-pill-link">Interest rate calculator</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       19. DARK FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="footer-top">
+      <!-- Left Brand & Trust Column -->
+      <div class="footer-brand-col">
+        <a href="#top" class="footer-logo-link" aria-label="Kredza Home">
+          <img src="assets/kredza-logo-dark.png" alt="Kredza" class="footer-logo-img" loading="lazy" decoding="async" />
+        </a>
+
+        <div class="footer-socials" aria-label="Social media">
+          <a href="#top" class="social-sq" aria-label="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6zM9.8 15.4V8.6l6 3.4-6 3.4z"/></svg>
+          </a>
+          <a href="#top" class="social-sq" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1 0-2 2-2h1.5V2.1c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+          </a>
+          <a href="#top" class="social-sq" aria-label="X">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.25h3.3l-7.2 8.2 8.5 11.3H16l-5.2-6.8-6 6.8H1.5l7.7-8.8L1 2.25h7l4.7 6.2 5.5-6.2z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/kredza.official/" target="_blank" rel="noopener noreferrer" class="social-sq" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="#top" class="social-sq" aria-label="LinkedIn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM4.8 10h3.4v10H4.8V10zm5.6 0h3.2v1.4h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V20h-3.4v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V20h-3.4V10z"/></svg>
+          </a>
+        </div>
+
+        <p class="footer-queries-lbl">Any queries</p>
+        <button type="button" class="footer-ticket-btn" data-open-modal="ticket-modal">Raise a Ticket with us</button>
+
+        <p class="footer-download-lbl">Follow Us on Instagram</p>
+        <a href="https://www.instagram.com/kredza.official/" target="_blank" rel="noopener noreferrer" class="footer-insta-qr-card" aria-label="Follow @kredza.official on Instagram">
+          <img src="assets/kredza-instagram-qr.svg" alt="Instagram QR for @kredza.official" class="footer-insta-qr-img" loading="lazy" decoding="async" />
+          <div>
+            <strong>@kredza.official</strong>
+            <span>Scan QR or tap to follow</span>
+          </div>
+        </a>
+
+        <div class="footer-payments">
+          <p class="footer-download-lbl">Accepted Payment Options</p>
+          <img src="assets/payment-options.png" alt="UPI, Google Pay, PhonePe, Paytm, Net Banking, Visa, MasterCard" class="footer-payments-img" loading="lazy" decoding="async" />
+        </div>
+      </div>
+
+      <!-- Right Link Columns -->
+      <div class="footer-links-cols">
+        <div class="footer-col-group">
+          <div class="footer-col">
+            <h4>THE COMPANY</h4>
+            <ul>
+              <li><a href="#intro">About Kredza Consultancy</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms &amp; Conditions</a></li>
+              <li><a href="refund-policy.html">Cancellation &amp; Refund Policy</a></li>
+              <li><a href="disclaimer.html">Disclaimer</a></li>
+              <li><a href="pricing.html">Get Loan Expert</a></li>
+              <li><a href="#eligibility">Bank &amp; NBFC Criteria</a></li>
+              <li><a href="#faqs">Grievance Redressal</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-sub-col">
+            <h4>RESOURCES</h4>
+            <ul>
+              <li><a href="#blogs">Kredza Advice</a></li>
+              <li><a href="#blogs">Newsroom</a></li>
+              <li><a href="#faqs">FAQs</a></li>
+              <li><a href="#explore-loans">Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-col-group">
+          <div class="footer-col">
+            <h4>PRODUCTS</h4>
+            <ul>
+              <li><a href="#top">Personal Loan</a></li>
+              <li><a href="pricing.html">Get Loan Expert</a></li>
+              <li><a href="#explore-loans">Loan against Property</a></li>
+              <li><a href="#credit-score">Free Credit Score</a></li>
+              <li><a href="#explore-loans">Marriage Loan</a></li>
+              <li><a href="#explore-loans">Vehicle Loan</a></li>
+              <li><a href="#explore-loans">Travel Loan</a></li>
+              <li><a href="#explore-loans">Shopping Loan</a></li>
+              <li><a href="#explore-loans">Medical Loan</a></li>
+              <li><a href="#explore-loans">Home Renovation Loan</a></li>
+              <li><a href="#explore-loans">Education Loan</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col footer-sub-col">
+            <h4>CONTACT US</h4>
+            <ul>
+              <li><a href="mailto:support@kredza.in">support@kredza.in</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-col-group">
+          <div class="footer-col">
+            <h4>CALCULATOR</h4>
+            <ul>
+              <li><a href="#calculator">Eligibility Calculator</a></li>
+              <li><a href="#calculator" data-open-modal="emi-modal">EMI Calculator</a></li>
+              <li><a href="#calculator" data-open-modal="emi-modal">Bike Loan EMI Calculator</a></li>
+              <li><a href="#calculator" data-open-modal="emi-modal">Education Loan EMI Calculator</a></li>
+              <li><a href="#calculator" data-open-modal="emi-modal">Vehicle Loan EMI Calculator</a></li>
+              <li><a href="#calculator" data-open-modal="emi-modal">Personal Loan EMI Calculator</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>All Rights Reserved © 2026 Kredza Loan Consultancy — Not a Direct Lender (<a href="disclaimer.html" style="color: inherit; text-decoration: underline;">Disclaimer</a>)</p>
+      <div class="footer-legal-links">
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="refund-policy.html">Cancellation &amp; Refund Policy</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       20. PERSISTENT FLOATING WIDGETS
+       ========================================================= -->
+  <!-- Bottom-Left Sticky Instagram QR Pill -->
+  <button type="button" class="floating-download-pill floating-insta-pill" data-open-modal="insta-modal" aria-label="Follow @kredza.official on Instagram">
+    <span class="mini-qr-pill" aria-hidden="true">
+      <img src="assets/kredza-instagram-qr.svg" alt="" width="38" height="38" class="mini-qr-img" />
+    </span>
+    <span class="floating-insta-meta">
+      <span class="floating-pill-text">@kredza.official</span>
+      <span class="floating-insta-sub">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+        Instagram
+      </span>
+    </span>
+  </button>
+
+  <!-- Bottom-Right Stacked Floating Circles -->
+  <div class="floating-right-stack">
+    <button type="button" class="floating-circle-btn floating-score-btn" data-open-modal="score-modal" aria-label="Check Your Credit Score">
+      <img src="assets/credit-score-gauge-3d.png" alt="" width="38" height="20" class="floating-gauge-img" />
+      <span>Check<br/>Your Score</span>
+    </button>
+
+    <button type="button" class="floating-circle-btn floating-chat-btn" data-open-modal="chat-modal" aria-label="Kredza Loan Assistant">
+      <!-- 2D Headset + Kredza K Mark matching Finnable Support Button -->
+      <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M7 18v-2a11 11 0 0 1 22 0v2" stroke="#162340" stroke-width="2" stroke-linecap="round"/>
+        <rect x="4" y="16" width="4.5" height="9" rx="2.2" fill="#4B3DF6"/>
+        <rect x="27.5" y="16" width="4.5" height="9" rx="2.2" fill="#4B3DF6"/>
+        <path d="M29.5 25v2.5a3.5 3.5 0 0 1-3.5 3.5h-5" stroke="#162340" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="19" cy="31" r="1.8" fill="#4B3DF6"/>
+        <path d="M14.5 13v10M14.5 19l5.5-5.5M16.5 17l3.8 6" stroke="#4B3DF6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Sticky Bottom CTA Bar (<768px, matched to Finnable) -->
+  <div class="mobile-sticky-cta" role="region" aria-label="Quick actions">
+    <button type="button" class="m-cta-chat" data-open-modal="chat-modal">Chat with us</button>
+    <button type="button" class="m-cta-bolt" data-open-modal="apply-modal" aria-label="Fast 60-minute personal loan">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="mBoltGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFE066"/>
+            <stop offset="55%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#EA580C"/>
+          </linearGradient>
+        </defs>
+        <path d="M13.5 2L4.5 13.5h6.5L9.5 22l10-12h-6.5L13.5 2z" fill="url(#mBoltGrad)" stroke="#C2410C" stroke-width="0.6" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" class="m-cta-apply" data-open-modal="apply-modal">Apply Now</button>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE MODALS (Apply, EMI, Credit Score, Blog, Support)
+       ========================================================= -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

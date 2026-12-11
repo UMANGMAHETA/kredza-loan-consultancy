@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/kredza-icon.png" />
+  <title>Profile — Income &amp; Loan Requirement | Kredza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="flow.css" />
+</head>
+<body class="flow-white-page" data-flow-page="income">
+  <main class="flow-shell flow-shell-wide">
+    <div class="flow-topbar">
+      <a href="profile.html" class="flow-back-link" aria-label="Back to PAN details">&lsaquo;</a>
+      <span class="flow-topbar-title">Profile</span>
+    </div>
+
+    <div class="flow-progress-row" aria-label="Step 2 of 2">
+      <div class="flow-progress-seg is-active"></div>
+      <div class="flow-progress-seg is-active"></div>
+    </div>
+
+    <div class="profile-hero-row">
+      <div>
+        <h1>Just a little <strong>more...</strong></h1>
+        <p>We'll use this to check<br />your eligibility</p>
+      </div>
+    </div>
+
+    <form id="incomeForm" class="gradient-form-panel" novalidate>
+      <div class="form-field-block">
+        <label for="loanAmountSelect" class="form-field-lbl">How much loan would you like?</label>
+        <div class="amount-pill-select">
+          <span aria-hidden="true">▸</span>
+          <select id="loanAmountSelect">
+            <option value="50000" selected>₹50,000</option>
+            <option value="100000">₹1,00,000</option>
+            <option value="200000">₹2,00,000</option>
+            <option value="300000">₹3,00,000</option>
+            <option value="500000">₹5,00,000</option>
+            <option value="750000">₹7,50,000</option>
+            <option value="1000000">₹10,00,000</option>
+          </select>
+        </div>
+        <p class="field-footnote">*Actual approval may differ</p>
+      </div>
+
+      <div class="form-field-block">
+        <label for="monthlyIncomeInput" class="form-field-lbl">Monthly income</label>
+        <div class="panel-white-input-wrap">
+          <span class="pill-prefix" style="color:#161622;">₹</span>
+          <input
+            id="monthlyIncomeInput"
+            class="panel-white-input"
+            type="tel"
+            inputmode="numeric"
+            placeholder="45000"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="form-field-block">
+        <span class="form-field-lbl">Employment Type</span>
+        <div class="chip-row" role="group" aria-label="Employment Type">
+          <button type="button" class="choice-chip" data-emp-chip="Salaried">Salaried</button>
+          <button type="button" class="choice-chip" data-emp-chip="Self Employed">Self Employed</button>
+        </div>
+      </div>
+
+      <div class="form-field-block">
+        <span class="form-field-lbl">Mode of transfer</span>
+        <div class="chip-row" role="group" aria-label="Mode of transfer">
+          <button type="button" class="choice-chip" data-transfer-chip="Bank Transfer">Bank Transfer</button>
+          <button type="button" class="choice-chip" data-transfer-chip="Cash">Cash</button>
+          <button type="button" class="choice-chip" data-transfer-chip="Cheque">Cheque</button>
+          <button type="button" class="choice-chip" data-transfer-chip="UPI">UPI</button>
+        </div>
+      </div>
+
+      <div class="form-field-block">
+        <label for="companyInput" class="form-field-lbl">Company name</label>
+        <div class="panel-white-input-wrap">
+          <input
+            id="companyInput"
+            class="panel-white-input"
+            type="text"
+            placeholder="Enter your employer or business name"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="panel-next-wrap">
+        <button type="submit" id="incomeNextBtn" class="panel-next-btn" disabled>Next</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="flow.js" defer></script>
+</body>
+</html>
